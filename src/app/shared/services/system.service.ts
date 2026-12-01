@@ -93,6 +93,21 @@ export class SystemService {
 
     return this.http.get<any>(url);
   }
+
+  getAllIntegrationLogs(currentPage: number, pageSize: number, filters?: any): Observable<any> {
+    let url = `${this.baseUrl}/get-all-integration-logs?currentPage=${currentPage}&pageSize=${pageSize}`;
+
+    if (filters) {
+      if (filters.search) {
+        url += `&search=${encodeURIComponent(filters.search)}`;
+      }
+      if (filters.status) {
+        url += `&status=${encodeURIComponent(filters.status)}`;
+      }
+    }
+
+    return this.http.get<any>(url);
+  }
   getAllGlobalConfigs(currentPage: number, pageSize: number): Observable<any> {
     return this.http.get<any>(
       `${this.baseUrl}/get-all-global-configs?currentPage=${currentPage}&pageSize=${pageSize}`

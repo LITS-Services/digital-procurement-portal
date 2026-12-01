@@ -1,7 +1,13 @@
 <div class="row">
   <div class="col-12">
+    <h4 class="heading">{{ getTabTitle() }}</h4>
+  </div>
+</div>
+
+<div class="row mt-3">
+  <div class="col-12">
     <div class="d-flex justify-content-between align-items-end">
-      <div class="custom-tabs">
+      <div class="custom-tabs flex-grow-1 mr-3">
         <nav>
           <button type="button" class="custom-style-tab" [ngClass]="{ 'tab-current': selectedTab === 'exception' }"
             (click)="selectTab('exception')">
@@ -15,26 +21,28 @@
             [ngClass]="{ 'tab-current': selectedTab === 'security-audit' }" (click)="selectTab('security-audit')">
             <span>Security Audit</span>
           </button>
+          <button type="button" class="custom-style-tab" *ngIf="canViewIntegrationLogs"
+            [ngClass]="{ 'tab-current': selectedTab === 'integration-logs' }" (click)="selectTab('integration-logs')">
+            <span>Integration Logs</span>
+          </button>
         </nav>
       </div>
 
-
-      
-<div class="d-flex align-items-center">
+      <div class="d-flex align-items-center flex-shrink-0" style="gap: 8px; margin-bottom: 4px;">
         <!-- Export Button -->
-        <button type="button" class="btn btn-sm btn-outline-success mr-2 excel-btn" 
+        <button type="button" class="btn btn-sm cstm-ui-table-btn excel-btn"
                 (click)="exportToExcel()"
                 [disabled]="loading || logsData.length === 0"
                 title="Export to Excel">
           <i class="ft-download"></i>
-          <label class="ml-1">Export Excel</label>
+          <label>Export Excel</label>
         </button>
-        
-        <!-- Filter Button
+
+        <!-- Filter Button -->
         <button type="button" class="btn btn-sm cstm-ui-table-btn" (click)="toggleFilterBar()">
           <i class="ft-sliders"></i>
-          <label class="ml-1 mt-1">Filter</label>
-        </button> -->
+          <label>Filter</label>
+        </button>
       </div>
     </div>
   </div>
@@ -46,7 +54,7 @@
     <div class="filter-search">
       <i class="ft-filter search-icon"></i>
       <input style="padding-left: 3.4em;" type="text" class="form-control border-left-0 cstm-ui-input"
-        placeholder="{{ selectedTab === 'exception' ? 'Search by Exception Type, Message...' : selectedTab === 'security-audit' ? 'Search by Email, Event, IP...' : 'Search by Username, Table Name...' }}"
+        placeholder="{{ selectedTab === 'exception' ? 'Search by Exception Type, Message...' : selectedTab === 'security-audit' ? 'Search by Email, Event, IP...' : selectedTab === 'integration-logs' ? 'Search by Code, Name, Status, Error...' : 'Search by Username, Table Name...' }}"
         [formControl]="searchForm.get('searchTerm')" />
     </div>
 
@@ -129,6 +137,20 @@
             <button type="button" class="dropdown-item" [class.active]="statusTouched && selectedStatusLabel === 'PATCH'" (click)="filterByStatus('PATCH')">
               <span>PATCH</span>
               <i *ngIf="statusTouched && selectedStatusLabel === 'PATCH'" class="ft ft-check chart-check-icon"></i>
+            </button>
+          </ng-container>
+          <ng-container *ngIf="selectedTab === 'integration-logs'">
+            <button type="button" class="dropdown-item" [class.active]="statusTouched && selectedStatusLabel === 'Completed'" (click)="filterByStatus('Completed')">
+              <span>Completed</span>
+              <i *ngIf="statusTouched && selectedStatusLabel === 'Completed'" class="ft ft-check chart-check-icon"></i>
+            </button>
+            <button type="button" class="dropdown-item" [class.active]="statusTouched && selectedStatusLabel === 'Failed'" (click)="filterByStatus('Failed')">
+              <span>Failed</span>
+              <i *ngIf="statusTouched && selectedStatusLabel === 'Failed'" class="ft ft-check chart-check-icon"></i>
+            </button>
+            <button type="button" class="dropdown-item" [class.active]="statusTouched && selectedStatusLabel === 'Running'" (click)="filterByStatus('Running')">
+              <span>Running</span>
+              <i *ngIf="statusTouched && selectedStatusLabel === 'Running'" class="ft ft-check chart-check-icon"></i>
             </button>
           </ng-container>
         </div>
@@ -231,6 +253,71 @@
       <ngx-datatable-column name="IP Address" prop="ipAddress"></ngx-datatable-column>
       <ngx-datatable-column name="Resource" prop="resource"></ngx-datatable-column>
     </ngx-datatable>
+
+    <!-- Integration Logs Table -->
+    <ngx-datatable autoResize *ngIf="selectedTab === 'integration-logs' && canViewIntegrationLogs" class="bootstrap core-bootstrap" [rows]="logsData"
+      [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [limit]="pageSize"
+      [count]="totalItems" [externalPaging]="true" [offset]="currentPage - 1" (page)="onPageChange($event)"
+      [scrollbarH]="true" [loadingIndicator]="loading" [selected]="chkBoxSelected"
+      [selectionType]="SelectionType.single" (rowClick)="onRowClick($event)" (activate)="onActivate($event)"
+      (clickType)="'single'" appPermission [appPermFormId]="FORM_IDS.INTEGRATION_LOGS" [appPermDisable]="'write'">
+
+      <ngx-datatable-column name="Sr. No." [width]="80" [minWidth]="80" [canAutoResize]="false" [resizeable]="false">
+        <ng-template let-rowIndex="rowIndex" ngx-datatable-cell-template>
+          <span>{{ ((currentPage - 1) * pageSize) + rowIndex + 1 }}</span>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Start Time" prop="executionStartTime" [width]="145" [minWidth]="145" [canAutoResize]="false">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          {{ row.executionStartTime | date:'dd-MM-yyyy hh:mm a' }}
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Code" prop="integrationCode" [minWidth]="120">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          <span class="log-code-text" [title]="row.integrationCode">{{ row.integrationCode }}</span>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Integration Name" prop="integrationName" [minWidth]="135">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          <span [title]="row.integrationName">{{ row.integrationName }}</span>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Status" prop="status" [width]="105" [minWidth]="105" [canAutoResize]="false">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          <span class="chip"
+            [ngClass]="{
+              'chip--success': row.status === 'Completed' || row.isSuccess,
+              'chip--rejected': row.status === 'Failed' || (!row.isSuccess && row.status !== 'Running'),
+              'chip--warning': row.status === 'Running'
+            }">
+            {{ row.status }}
+          </span>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Failed Retries" prop="retryCount" [width]="125" [minWidth]="125" [canAutoResize]="false">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          <span *ngIf="row.status === 'Failed' || !row.isSuccess; else noRetry"
+            class="chip"
+            [ngClass]="row.retryCount > 0 ? 'chip--rejected' : 'chip--neutral'">
+            {{ row.retryCount || 0 }} {{ (row.retryCount || 0) === 1 ? 'Retry' : 'Retries' }}
+          </span>
+          <ng-template #noRetry>
+            <span class="text-muted">-</span>
+          </ng-template>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Duration" prop="durationInMs" [width]="90" [minWidth]="90" [canAutoResize]="false">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          <span>{{ row.durationInMs }} ms</span>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Source" prop="executionSource" [width]="95" [minWidth]="95" [canAutoResize]="false"></ngx-datatable-column>
+      <ngx-datatable-column name="Error Message" prop="errorMessage" [minWidth]="135">
+        <ng-template ngx-datatable-cell-template let-value="value">
+          <span [title]="value || ''">{{ value && value.length > 25 ? value.slice(0, 25) + '...' : (value || '-') }}</span>
+        </ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
   </div>
 </div>
 
@@ -238,96 +325,183 @@
 <ng-template #logDetailModal let-modal>
   <div class="modal-header">
     <h5 class="modal-title">
-      {{ selectedTab === 'exception' ? 'Exception Log Details' : selectedTab === 'security-audit' ? 'Security Audit Details' : 'Audit Trail Details' }}
+      {{ selectedTab === 'exception' ? 'Exception Log Details' : selectedTab === 'security-audit' ? 'Security Audit Details' : selectedTab === 'integration-logs' ? 'Integration Log Details' : 'Audit Trail Details' }}
     </h5>
     <button type="button" class="btn-close text-white" aria-label="Close" (click)="modal.dismiss('Cross click')">
     </button>
   </div>
 
   <div class="modal-body">
-    <form *ngIf="selectedLog">
-      <!-- Common fields -->
-      <!-- <div class="mb-2">
-        <label class="form-label">Timestamp</label>
-        <input type="text" class="form-control" [value]="selectedLog.timestamp" disabled />
-      </div> -->
-
-      <div class="mb-2">
-        <label class="form-label">Timestamp</label>
-        <input type="text" class="form-control" [value]="selectedLog?.timestamp | date:'dd-MM-yyyy HH:mm a'" disabled />
-      </div>
-
-      <!-- Exception Log Fields - Keep original structure -->
+    <div *ngIf="selectedLog">
+      <!-- Exception Log Details -->
       <ng-container *ngIf="selectedTab === 'exception'">
-        <div class="mb-2">
-          <label class="form-label">Http Method</label>
-          <input type="text" class="form-control" [value]="selectedLog.httpMethod" disabled />
+        <div class="log-detail-summary">
+          <div>
+            <div class="log-detail-summary__title">{{ selectedLog.exceptionType || 'Exception' }}</div>
+            <div class="log-detail-summary__code">{{ selectedLog.timestamp | date:'dd-MM-yyyy hh:mm a' }}</div>
+          </div>
+          <div class="log-detail-summary__badges">
+            <span class="chip chip--neutral">{{ selectedLog.httpMethod || 'N/A' }}</span>
+          </div>
         </div>
-        <div class="mb-2">
-          <label class="form-label">Exception Type</label>
-          <input type="text" class="form-control" [value]="selectedLog.exceptionType" disabled />
+
+        <div class="log-detail-error" *ngIf="selectedLog.message">
+          <div class="log-detail-section__label">Message</div>
+          <div class="log-detail-error__text">{{ selectedLog.message }}</div>
         </div>
-        <div class="mb-2">
-          <label class="form-label">Message</label>
-          <textarea class="form-control" rows="3" [value]="selectedLog.message" disabled></textarea>
-        </div>
-        <div class="mb-2">
-          <label class="form-label">Body</label>
-          <textarea class="form-control" rows="3" [value]="selectedLog.body" disabled></textarea>
+
+        <div class="log-detail-section" *ngIf="selectedLog.body">
+          <div class="log-detail-section__label">Body</div>
+          <pre class="log-detail-pre">{{ selectedLog.body }}</pre>
         </div>
       </ng-container>
 
-      <!-- Audit Trail Fields - Keep original structure -->
+      <!-- Audit Trail Details -->
       <ng-container *ngIf="selectedTab === 'audit-trails'">
-        <div class="mb-2">
-          <label class="form-label">Table Name</label>
-          <input type="text" class="form-control" [value]="selectedLog.tableName" disabled />
+        <div class="log-detail-summary">
+          <div>
+            <div class="log-detail-summary__title">{{ selectedLog.tableName || 'Audit Trail' }}</div>
+            <div class="log-detail-summary__code">{{ selectedLog.timestamp | date:'dd-MM-yyyy hh:mm a' }}</div>
+          </div>
+          <div class="log-detail-summary__badges">
+            <span class="chip"
+              [ngClass]="{
+                'chip--success': selectedLog.actionType === 'INSERT',
+                'chip--warning': selectedLog.actionType === 'UPDATE',
+                'chip--rejected': selectedLog.actionType === 'DELETE'
+              }">
+              {{ selectedLog.actionType }}
+            </span>
+          </div>
         </div>
-        <div class="mb-2">
-          <label class="form-label">Action Type</label>
-          <input type="text" class="form-control" [value]="selectedLog.actionType" disabled />
+
+        <div class="log-detail-grid">
+          <div class="log-detail-item">
+            <span class="log-detail-item__label">Username</span>
+            <span class="log-detail-item__value">{{ selectedLog.username || '-' }}</span>
+          </div>
+          <div class="log-detail-item">
+            <span class="log-detail-item__label">Entity Deleted</span>
+            <span class="log-detail-item__value">{{ selectedLog.isEntityDeleted ? 'Yes' : 'No' }}</span>
+          </div>
         </div>
-        <div class="mb-2">
-          <label class="form-label">Username</label>
-          <input type="text" class="form-control" [value]="selectedLog.username" disabled />
-        </div>
-        <div class="mb-2">
-          <label class="form-label">Changes</label>
-          <textarea type="text" class="form-control" rows="3" [value]="selectedLog.changes" disabled></textarea>
+
+        <div class="log-detail-section" *ngIf="selectedLog.changes">
+          <div class="log-detail-section__label">Changes</div>
+          <pre class="log-detail-pre">{{ selectedLog.changes }}</pre>
         </div>
       </ng-container>
 
+      <!-- Security Audit Details -->
       <ng-container *ngIf="selectedTab === 'security-audit'">
-        <div class="mb-2">
-          <label class="form-label">Event Type</label>
-          <input type="text" class="form-control" [value]="selectedLog.eventType" disabled />
+        <div class="log-detail-summary">
+          <div>
+            <div class="log-detail-summary__title">{{ selectedLog.eventType }}</div>
+            <div class="log-detail-summary__code">{{ selectedLog.timestamp | date:'dd-MM-yyyy hh:mm a' }}</div>
+          </div>
+          <div class="log-detail-summary__badges">
+            <span class="chip"
+              [ngClass]="{
+                'chip--success': selectedLog.outcome === 'SUCCESS' || selectedLog.outcome === 'Success',
+                'chip--rejected': selectedLog.outcome === 'FAILURE' || selectedLog.outcome === 'FAILED' || selectedLog.outcome === 'Failed' || selectedLog.outcome === 'BLOCKED',
+                'chip--neutral': selectedLog.outcome !== 'SUCCESS' && selectedLog.outcome !== 'Success' && selectedLog.outcome !== 'FAILURE' && selectedLog.outcome !== 'FAILED' && selectedLog.outcome !== 'Failed' && selectedLog.outcome !== 'BLOCKED'
+              }">
+              {{ selectedLog.outcome }}
+            </span>
+          </div>
         </div>
-        <div class="mb-2">
-          <label class="form-label">Outcome</label>
-          <input type="text" class="form-control" [value]="selectedLog.outcome" disabled />
+
+        <div class="log-detail-grid">
+          <div class="log-detail-item">
+            <span class="log-detail-item__label">Email</span>
+            <span class="log-detail-item__value">{{ selectedLog.email || '-' }}</span>
+          </div>
+          <div class="log-detail-item">
+            <span class="log-detail-item__label">IP Address</span>
+            <span class="log-detail-item__value">{{ selectedLog.ipAddress || '-' }}</span>
+          </div>
+          <div class="log-detail-item">
+            <span class="log-detail-item__label">Resource</span>
+            <span class="log-detail-item__value">{{ selectedLog.resource || '-' }}</span>
+          </div>
+          <div class="log-detail-item">
+            <span class="log-detail-item__label">Correlation Id</span>
+            <span class="log-detail-item__value">{{ selectedLog.correlationId || '-' }}</span>
+          </div>
         </div>
-        <div class="mb-2">
-          <label class="form-label">Email</label>
-          <input type="text" class="form-control" [value]="selectedLog.email" disabled />
-        </div>
-        <div class="mb-2">
-          <label class="form-label">IP Address</label>
-          <input type="text" class="form-control" [value]="selectedLog.ipAddress" disabled />
-        </div>
-        <div class="mb-2">
-          <label class="form-label">Resource</label>
-          <input type="text" class="form-control" [value]="selectedLog.resource" disabled />
-        </div>
-        <div class="mb-2">
-          <label class="form-label">Detail</label>
-          <textarea class="form-control" rows="3" [value]="selectedLog.detail" disabled></textarea>
-        </div>
-        <div class="mb-2">
-          <label class="form-label">Correlation Id</label>
-          <input type="text" class="form-control" [value]="selectedLog.correlationId" disabled />
+
+        <div class="log-detail-section" *ngIf="selectedLog.detail">
+          <div class="log-detail-section__label">Detail</div>
+          <pre class="log-detail-pre">{{ selectedLog.detail }}</pre>
         </div>
       </ng-container>
-    </form>
+
+      <ng-container *ngIf="selectedTab === 'integration-logs'">
+        <div class="log-detail-summary">
+          <div>
+            <div class="log-detail-summary__title">{{ selectedLog.integrationName }}</div>
+            <div class="log-detail-summary__code">{{ selectedLog.integrationCode }}</div>
+          </div>
+          <div class="log-detail-summary__badges">
+            <span class="chip"
+              [ngClass]="{
+                'chip--success': selectedLog.status === 'Completed' || selectedLog.isSuccess,
+                'chip--rejected': selectedLog.status === 'Failed' || (!selectedLog.isSuccess && selectedLog.status !== 'Running'),
+                'chip--warning': selectedLog.status === 'Running'
+              }">
+              {{ selectedLog.status }}
+            </span>
+            <span class="chip"
+              [ngClass]="(selectedLog.retryCount || 0) > 0 ? 'chip--rejected' : 'chip--neutral'">
+              {{ selectedLog.retryCount ?? 0 }} {{ (selectedLog.retryCount ?? 0) === 1 ? 'Retry' : 'Retries' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="log-detail-grid">
+          <div class="log-detail-item">
+            <span class="log-detail-item__label">Start Time</span>
+            <span class="log-detail-item__value">{{ selectedLog.executionStartTime | date:'dd-MM-yyyy hh:mm a' }}</span>
+          </div>
+          <div class="log-detail-item">
+            <span class="log-detail-item__label">End Time</span>
+            <span class="log-detail-item__value">{{ selectedLog.executionEndTime ? (selectedLog.executionEndTime | date:'dd-MM-yyyy hh:mm a') : 'N/A' }}</span>
+          </div>
+          <div class="log-detail-item">
+            <span class="log-detail-item__label">Duration</span>
+            <span class="log-detail-item__value">{{ selectedLog.durationInMs ?? 0 }} ms</span>
+          </div>
+          <div class="log-detail-item">
+            <span class="log-detail-item__label">Execution Source</span>
+            <span class="log-detail-item__value">{{ selectedLog.executionSource || '-' }}</span>
+          </div>
+          <div class="log-detail-item log-detail-item--full" *ngIf="selectedLog.executedBy">
+            <span class="log-detail-item__label">Executed By</span>
+            <span class="log-detail-item__value">{{ selectedLog.executedBy }}</span>
+          </div>
+        </div>
+
+        <div class="log-detail-error" *ngIf="selectedLog.errorMessage">
+          <div class="log-detail-section__label">Error Message</div>
+          <div class="log-detail-error__text">{{ selectedLog.errorMessage }}</div>
+        </div>
+
+        <div class="log-detail-section" *ngIf="selectedLog.stackTrace">
+          <div class="log-detail-section__label">Stack Trace</div>
+          <pre class="log-detail-pre">{{ selectedLog.stackTrace }}</pre>
+        </div>
+
+        <div class="log-detail-section" *ngIf="selectedLog.requestPayload">
+          <div class="log-detail-section__label">Request Payload</div>
+          <pre class="log-detail-pre">{{ selectedLog.requestPayload }}</pre>
+        </div>
+
+        <div class="log-detail-section" *ngIf="selectedLog.responsePayload">
+          <div class="log-detail-section__label">Response Payload</div>
+          <pre class="log-detail-pre">{{ selectedLog.responsePayload }}</pre>
+        </div>
+      </ng-container>
+    </div>
   </div>
 
   <div class="modal-footer">

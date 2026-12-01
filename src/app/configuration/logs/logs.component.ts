@@ -1,5 +1,6 @@
-import { ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, NgZone, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
 import { FORM_IDS } from 'app/shared/permissions/form-ids';
@@ -9,7 +10,7 @@ import { SystemService } from 'app/shared/services/system.service';
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
 
-type LogType = 'exception' | 'audit-trails' | 'security-audit';
+type LogType = 'exception' | 'audit-trails' | 'security-audit' | 'integration-logs';
 
 @Component({
   selector: 'app-logs',
@@ -47,6 +48,7 @@ export class LogsComponent implements OnInit {
   constructor(
     private systemService: SystemService,
     private cdr: ChangeDetectorRef,
+    private ngZone: NgZone,
     private modalService: NgbModal,
     private permissionService: PermissionService,
     private authService: AuthService,
@@ -69,15 +71,17 @@ export class LogsComponent implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
-    // this.loadLogs();
+    this.loadLogs();
   }
 
   initForm() {
-    this.searchForm.get('searchTerm')?.valueChanges.subscribe(value => {
-      this.searchTerm = value;
-      this.currentPage = 1;
-      //this.loadLogs();
-    });
+    this.searchForm.get('searchTerm')?.valueChanges
+      .pipe(debounceTime(300), distinctUntilChanged())
+      .subscribe(value => {
+        this.searchTerm = value || '';
+        this.currentPage = 1;
+        this.loadLogs();
+      });
   }
 
   get canViewSecurityAudit(): boolean {
@@ -86,23 +90,39 @@ export class LogsComponent implements OnInit {
       || this.authService.hasPermission('security-audit.view');
   }
 
+  get canViewIntegrationLogs(): boolean {
+    return this.authService.hasRole('Super Admin')
+      || this.authService.hasPermission('integration-logs.view')
+      || this.permissionService.can(FORM_IDS.INTEGRATION_LOGS, 'read');
+  }
+
   getFilterLabel(): string {
     if (this.selectedTab === 'exception') return 'HTTP Method';
     if (this.selectedTab === 'security-audit') return 'Event Type';
+    if (this.selectedTab === 'integration-logs') return 'Status';
     return 'Action Type';
+  }
+
+  getTabTitle(): string {
+    if (this.selectedTab === 'exception') return 'Exception Logs';
+    if (this.selectedTab === 'security-audit') return 'Security Audit';
+    if (this.selectedTab === 'integration-logs') return 'Integration Logs';
+    return 'Audit Trails';
   }
 
   selectTab(tab: LogType) {
     if (this.selectedTab !== tab) {
       this.selectedTab = tab;
       this.currentPage = 1;
+      this.logsData = [];
+      this.totalItems = 0;
       this.chkBoxSelected = [];
       this.activeFilter = 'All';
       this.searchTerm = '';
-      this.searchForm.patchValue({ searchTerm: '' });
+      this.searchForm.patchValue({ searchTerm: '' }, { emitEvent: false });
       this.statusTouched = false;
       this.selectedStatusLabel = this.getFilterLabel();
-      //this.loadLogs();
+      this.loadLogs();
     }
   }
 
@@ -115,19 +135,32 @@ export class LogsComponent implements OnInit {
       // Use HTTP logs but map to exception log structure
       this.systemService.getAllExceptionLogs(this.currentPage, this.pageSize, filters).subscribe({
         next: (data: any) => this.handlExceptionLogsResponse(data),
-        error: () => this.loading = false
+        error: () => this.stopLoading()
       });
     } else if (this.selectedTab === 'audit-trails') {
       this.systemService.getAllAuditTrails(this.currentPage, this.pageSize, filters).subscribe({
         next: (data: any) => this.handleResponse(data),
-        error: () => this.loading = false
+        error: () => this.stopLoading()
       });
     } else if (this.selectedTab === 'security-audit') {
       this.systemService.getAllSecurityAuditLogs(this.currentPage, this.pageSize, filters).subscribe({
         next: (data: any) => this.handleResponse(data),
-        error: () => this.loading = false
+        error: () => this.stopLoading()
+      });
+    } else if (this.selectedTab === 'integration-logs') {
+      this.systemService.getAllIntegrationLogs(this.currentPage, this.pageSize, filters).subscribe({
+        next: (data: any) => this.handleResponse(data),
+        error: () => this.stopLoading()
       });
     }
+  }
+
+  private stopLoading(): void {
+    this.ngZone.run(() => {
+      this.loading = false;
+      this.cdr.markForCheck();
+      this.cdr.detectChanges();
+    });
   }
 
   buildFilters(): any {
@@ -144,6 +177,8 @@ export class LogsComponent implements OnInit {
         filters.httpMethod = this.activeFilter;
       } else if (this.selectedTab === 'security-audit') {
         filters.eventType = this.activeFilter;
+      } else if (this.selectedTab === 'integration-logs') {
+        filters.status = this.activeFilter;
       }
     }
 
@@ -151,29 +186,35 @@ export class LogsComponent implements OnInit {
   }
 
   handlExceptionLogsResponse(data: any) {
-    // Map HTTP logs data to exception logs structure with original columns
-    this.logsData = (data?.result || []).map((log: any) => ({
-      timestamp: log.timestamp,
-      exceptionType: log.exceptionType || 'HTTP Exception',
-      message: `${log.httpMethod} ${log.url} - Status: ${log.status}`,
-      httpMethod: log.httpMethod,
-      body: log.body || 'No body content',
-      // Keep original data for modal details
-      originalData: log
-    }));
-    
-    this.totalPages = data.totalPages;
-    this.totalItems = data.totalItems;
-    this.loading = false;
-    this.cdr.detectChanges();
+    this.ngZone.run(() => {
+      // Map HTTP logs data to exception logs structure with original columns
+      this.logsData = (data?.result || []).map((log: any) => ({
+        timestamp: log.timestamp,
+        exceptionType: log.exceptionType || 'HTTP Exception',
+        message: `${log.httpMethod} ${log.url} - Status: ${log.status}`,
+        httpMethod: log.httpMethod,
+        body: log.body || 'No body content',
+        // Keep original data for modal details
+        originalData: log
+      }));
+
+      this.totalPages = data?.totalPages || 0;
+      this.totalItems = data?.totalItems || 0;
+      this.loading = false;
+      this.cdr.markForCheck();
+      this.cdr.detectChanges();
+    });
   }
 
   handleResponse(data: any) {
-    this.logsData = data?.result || [];
-    this.totalPages = data.totalPages;
-    this.totalItems = data.totalItems;
-    this.loading = false;
-    this.cdr.detectChanges();
+    this.ngZone.run(() => {
+      this.logsData = [...(data?.result || [])];
+      this.totalPages = data?.totalPages || 0;
+      this.totalItems = data?.totalItems || 0;
+      this.loading = false;
+      this.cdr.markForCheck();
+      this.cdr.detectChanges();
+    });
   }
 
   onPageChange(event: any) {
@@ -182,7 +223,8 @@ export class LogsComponent implements OnInit {
   }
 
   onRowClick(event: any) {
-    if(!this.permissionService.can(FORM_IDS.LOGS, 'write'))
+    const formId = this.selectedTab === 'integration-logs' ? FORM_IDS.INTEGRATION_LOGS : FORM_IDS.LOGS;
+    if (!this.permissionService.can(formId, 'write'))
       return;
     console.log('Row clicked:', event);
 
@@ -191,7 +233,8 @@ export class LogsComponent implements OnInit {
   }
 
   onActivate(event: any) {
-    if(!this.permissionService.can(FORM_IDS.LOGS, 'write'))
+    const formId = this.selectedTab === 'integration-logs' ? FORM_IDS.INTEGRATION_LOGS : FORM_IDS.LOGS;
+    if (!this.permissionService.can(formId, 'write'))
       return;
     if (event.type === 'click' && event.row) {
       this.selectedLog = event.row;
@@ -229,6 +272,9 @@ export class LogsComponent implements OnInit {
     } else if (this.selectedTab === 'security-audit') {
       excelData = this.prepareSecurityAuditForExcel();
       fileName = `Security_Audit_${new Date().toISOString().slice(0, 10)}.xlsx`;
+    } else if (this.selectedTab === 'integration-logs') {
+      excelData = this.prepareIntegrationLogsForExcel();
+      fileName = `Integration_Logs_${new Date().toISOString().slice(0, 10)}.xlsx`;
     }
 
     // Create worksheet
@@ -284,6 +330,22 @@ export class LogsComponent implements OnInit {
     }));
   }
 
+  private prepareIntegrationLogsForExcel(): any[] {
+    return this.logsData.map((log, index) => ({
+      'Sr. No.': ((this.currentPage - 1) * this.pageSize) + index + 1,
+      'Start Time': log.executionStartTime ? new Date(log.executionStartTime).toLocaleString() : 'N/A',
+      'End Time': log.executionEndTime ? new Date(log.executionEndTime).toLocaleString() : 'N/A',
+      'Integration Code': log.integrationCode || 'N/A',
+      'Integration Name': log.integrationName || 'N/A',
+      'Status': log.status || 'N/A',
+      'Failed Retries': log.retryCount ?? 0,
+      'Duration (ms)': log.durationInMs ?? 0,
+      'Source': log.executionSource || 'N/A',
+      'Executed By': log.executedBy || 'N/A',
+      'Error Message': log.errorMessage || 'N/A'
+    }));
+  }
+
   /**
    * Save Excel file
    */
@@ -331,6 +393,14 @@ export class LogsComponent implements OnInit {
       this.systemService.getAllSecurityAuditLogs(1, pageSize, filters).subscribe({
         next: (data: any) => {
           this.handleExportAllData(data?.result || [], 'Security_Audit');
+          this.loading = false;
+        },
+        error: () => this.loading = false
+      });
+    } else if (this.selectedTab === 'integration-logs') {
+      this.systemService.getAllIntegrationLogs(1, pageSize, filters).subscribe({
+        next: (data: any) => {
+          this.handleExportAllData(data?.result || [], 'Integration_Logs');
           this.loading = false;
         },
         error: () => this.loading = false
@@ -384,6 +454,20 @@ export class LogsComponent implements OnInit {
         'Resource': log.resource || 'N/A',
         'Detail': log.detail || 'N/A',
         'Correlation Id': log.correlationId || 'N/A'
+      }));
+    } else if (this.selectedTab === 'integration-logs') {
+      excelData = data.map((log, index) => ({
+        'Sr. No.': index + 1,
+        'Start Time': log.executionStartTime ? new Date(log.executionStartTime).toLocaleString() : 'N/A',
+        'End Time': log.executionEndTime ? new Date(log.executionEndTime).toLocaleString() : 'N/A',
+        'Integration Code': log.integrationCode || 'N/A',
+        'Integration Name': log.integrationName || 'N/A',
+        'Status': log.status || 'N/A',
+        'Failed Retries': log.retryCount ?? 0,
+        'Duration (ms)': log.durationInMs ?? 0,
+        'Source': log.executionSource || 'N/A',
+        'Executed By': log.executedBy || 'N/A',
+        'Error Message': log.errorMessage || 'N/A'
       }));
     }
 

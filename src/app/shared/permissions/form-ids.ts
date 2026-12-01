@@ -19,5 +19,6 @@ export const FORM_IDS = {
     TURNSTILE: '/setup/turnstile',
     DATA_SOURCE: 20,
     SPEND_ANALYSIS_REPORT: 21,
-    PO_DELIVERY_TRACKING_REPORT: 22
+    PO_DELIVERY_TRACKING_REPORT: 22,
+    INTEGRATION_LOGS: '/configuration/integration-logs'
 } as const;
