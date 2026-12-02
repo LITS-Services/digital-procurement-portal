@@ -143,7 +143,7 @@
                         <div class="col-12 mt-5">
                         </div>
 
-                        <div class="col-lg-6 col-md-5 col-sm-5 col-xs-6">
+                        <div class="col-12 col-md-6 col-lg-6">
                           <div class="form-group mb-2">
                             <label>Approver</label>
                             <select class="form-control custom-input" formControlName="approverList">
@@ -156,7 +156,7 @@
                         </div>
 
                         <!-- Amount From & To: hide for Vendor Company Onboarding -->
-                        <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
                           <div class="form-group mb-2">
                             <label>Amount From</label>
                             <input type="number" placeholder="Enter Amount" class="form-control custom-input"
@@ -164,7 +164,7 @@
                           </div>
                         </div>
 
-                        <div class="col-lg-2 col-md-2 col-sm-2 col-xs-6">
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
                           <div class="form-group mb-2">
                             <label>Amount To</label>
                             <input type="number" placeholder="Enter Amount" class="form-control custom-input"
@@ -172,7 +172,7 @@
                           </div>
                         </div>
 
-                        <div class="col-lg-2 col-md-2 col-sm-2 col-xs-6">
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
                           <div class="form-group mb-2">
                             <label>Approver Level</label>
                             <input type="number" placeholder="Enter Level" class="form-control custom-input"
@@ -180,7 +180,7 @@
                           </div>
                         </div>
 
-                        <div class="col-lg-6 col-md-5 col-sm-5 col-xs-6">
+                        <div class="col-12 col-md-6 col-lg-6">
                           <div class="form-group mb-2">
                             <label>Proxy Approver</label>
                             <select class="form-control custom-input" formControlName="proxyApproverId">
@@ -192,7 +192,7 @@
                           </div>
                         </div>
 
-                        <div class="col-lg-2 col-md-2 col-sm-2 col-xs-6">
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
                           <div class="form-group mb-2">
                             <label>Grace Days</label>
                             <input type="number" placeholder="Enter Grace Days" class="form-control custom-input"
@@ -264,27 +264,27 @@
                     <span>{{rowIndex + 1}}</span>
                   </ng-template>
                 </ngx-datatable-column>
-                <ngx-datatable-column name="Approver" prop="approverName" [width]="70"></ngx-datatable-column>
-                <ngx-datatable-column name="Level" prop="approverLevel" [width]="70"></ngx-datatable-column>
+                <ngx-datatable-column name="Approver" prop="approverName" [minWidth]="140"></ngx-datatable-column>
+                <ngx-datatable-column name="Level" prop="approverLevel" [minWidth]="90"></ngx-datatable-column>
 
                 <!-- Hide Amount From/To in table for Vendor Company Onboarding -->
-                <ngx-datatable-column name="Amount From" prop="amountFrom" [width]="70"
+                <ngx-datatable-column name="Amount From" prop="amountFrom" [minWidth]="120"
                   *ngIf="!hideConditionalFields"></ngx-datatable-column>
-                <ngx-datatable-column name="Amount To" prop="amountTo" [width]="70"
+                <ngx-datatable-column name="Amount To" prop="amountTo" [minWidth]="120"
                   *ngIf="!hideConditionalFields"></ngx-datatable-column>
 
                 <ngx-datatable-column name="Proxy Approver" prop="proxyApproverName"
-                  [width]="70"></ngx-datatable-column>
-                <ngx-datatable-column name="Grace Days" prop="graceDays" [width]="70"></ngx-datatable-column>
+                  [minWidth]="140"></ngx-datatable-column>
+                <ngx-datatable-column name="Grace Days" prop="graceDays" [minWidth]="110"></ngx-datatable-column>
 
-                <ngx-datatable-column name="Approve" prop="canApprove" [width]="70"></ngx-datatable-column>
-                <ngx-datatable-column name="Reject" prop="canReject" [width]="70"></ngx-datatable-column>
-                <ngx-datatable-column name="Send Back" prop="canSendBack" [width]="70"></ngx-datatable-column>
-                <ngx-datatable-column name="Submit" prop="canSubmit" [width]="70"></ngx-datatable-column>
+                <ngx-datatable-column name="Approve" prop="canApprove" [minWidth]="95"></ngx-datatable-column>
+                <ngx-datatable-column name="Reject" prop="canReject" [minWidth]="90"></ngx-datatable-column>
+                <ngx-datatable-column name="Send Back" prop="canSendBack" [minWidth]="105"></ngx-datatable-column>
+                <ngx-datatable-column name="Submit" prop="canSubmit" [minWidth]="90"></ngx-datatable-column>
                 <ngx-datatable-column name="IsCompulsory" prop="isApprovalCompulsory"
-                  [width]="70"></ngx-datatable-column>
+                  [minWidth]="120"></ngx-datatable-column>
 
-                <ngx-datatable-column name="Actions" [width]="70">
+                <ngx-datatable-column name="Actions" [width]="100" [minWidth]="100">
                   <ng-template ngx-datatable-cell-template let-row="row" let-rowIndex="rowIndex">
                     <a matTooltip="Edit Approver" class="row-action-edit mr-1"
                       (click)="editRow(row, rowIndex)" [ngClass]="{'disabled': actionType === 'View'}">

@@ -44,6 +44,12 @@
   min-width: 240px;
   margin: 0 0 0 auto;
 
+  @media (max-width: 991.98px) {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
   i {
     position: absolute;
     left: 12px;

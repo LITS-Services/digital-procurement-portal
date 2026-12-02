@@ -58,8 +58,8 @@
 }
 
 .custom-height-modal .modal-body {
-  height: 400px !important;
-  /* or any height you want */
+  max-height: 70vh;
+  height: auto !important;
   overflow-y: auto !important;
 }
 
@@ -145,26 +145,57 @@
   color: inherit;
 }
 
+@media (max-width: 991.98px) {
+  .custom-tabs {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex-basis: 100%;
+    margin-right: 0 !important;
+  }
+
+  .custom-tabs nav {
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 6px;
+  }
+
+  .custom-tabs .custom-style-tab {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 36px !important;
+    padding: 0.5rem 0.85rem !important;
+  }
+
+  .log-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .log-detail-summary {
+    flex-wrap: wrap;
+  }
+}
+
 input[disabled],
 textarea[disabled] {
   background-color: #f8f9fa !important;
   color: #495057 !important;
 }
 
-::ng-deep .modal-header {
+:host ::ng-deep .modal-header {
   background-color: #4188F2 !important;
   /* blue background (same as your table header) */
   color: white !important;
   /* make all text white */
 }
 
-::ng-deep .modal-header .modal-title {
+:host ::ng-deep .modal-header .modal-title {
   color: white !important;
   /* ensure title specifically stays white */
   font-weight: 600;
 }
 
-::ng-deep .modal-header .btn-close {
+:host ::ng-deep .modal-header .btn-close {
   filter: invert(1);
   /* makes close button visible on dark header */
 }

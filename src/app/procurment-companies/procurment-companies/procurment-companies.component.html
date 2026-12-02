@@ -48,7 +48,7 @@
       <!-- Content -->
       <div class="pr-table-wrapper" appDatatableAutoResize [datatable]="datatable">
         <ngx-datatable #datatable class="bootstrap core-bootstrap" [rows]="tenderingData" [columnMode]="'force'"
-          [scrollbarH]="isMobile" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'"
+          [scrollbarH]="true" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'"
           [selectionType]="SelectionType.checkbox" [selected]="chkBoxSelected" (select)="customChkboxOnSelect($event)">
           <!-- Checkbox Column -->
           <ngx-datatable-column [width]="50" [sortable]="false" [canAutoResize]="false" [draggable]="false"

@@ -146,7 +146,7 @@
                 [series]="deliveryStatusDonut.series" [chart]="deliveryStatusDonut.chart"
                 [labels]="deliveryStatusDonut.labels" [colors]="deliveryStatusDonut.colors"
                 [plotOptions]="deliveryStatusDonut.plotOptions" [legend]="deliveryStatusDonut.legend"
-                [dataLabels]="deliveryStatusDonut.dataLabels">
+                [dataLabels]="deliveryStatusDonut.dataLabels" [responsive]="deliveryStatusDonut.responsive">
               </apx-chart>
               <div *ngIf="!loadingCharts && !deliveryStatusDonut.series?.length" class="chart-empty-placeholder">
                 No delivery status records found.
@@ -197,7 +197,7 @@
                 [stroke]="deliveryTrendChart.stroke" [fill]="deliveryTrendChart.fill"
                 [colors]="deliveryTrendChart.colors" [grid]="deliveryTrendChart.grid"
                 [legend]="deliveryTrendChart.legend" [tooltip]="deliveryTrendChart.tooltip"
-                [dataLabels]="deliveryTrendChart.dataLabels">
+                [dataLabels]="deliveryTrendChart.dataLabels" [responsive]="deliveryTrendChart.responsive">
               </apx-chart>
               <div *ngIf="!loadingCharts && !deliveryTrendChart.series?.length" class="chart-empty-placeholder">
                 No monthly delivery trend data.

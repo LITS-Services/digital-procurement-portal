@@ -12,7 +12,8 @@
   align-items: center;
   background: #F1F1F1;
   /* right side stays clean/white */
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* LEFT HALF: photo + blue transparent gradient */
@@ -101,15 +102,21 @@
   position: relative;
   z-index: 2;
   width: 100%;
+  max-width: min(600px, 100%);
+  min-width: 0;
+  box-sizing: border-box;
   padding: 25px;
-  width: 600px;
-  /* Adjust this width as needed */
   margin: 0 auto;
   background: #E8F3F8;
   /* Slight transparency to show the background */
   border-radius: 15px;
   border: 1px solid #D7D7D7 !important;
   // box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+  @media (max-width: 575.98px) {
+    padding: 18px 14px;
+    border-radius: 12px;
+  }
 }
 
 // @media screen and (max-width: 992px) {
@@ -152,6 +159,10 @@
   #login {
     background: none;
     /* Removes the left-side image for smaller screens */
+  }
+
+  #login::before {
+    display: none;
   }
 
   .semi-circle-img {
@@ -417,7 +428,8 @@
 
   .card {
     padding: 6px 12px;
-    width: 480px;
+    width: 100%;
+    max-width: 480px;
   }
 
   .login-desc {
@@ -443,6 +455,13 @@
 
 }
 
+@media (max-width: 479.98px) {
+  form .d-flex.justify-content-between {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
 .form-group {
   margin-bottom: 1rem !important;
 }
@@ -452,9 +471,13 @@
   width: 100%;
 }
 
+#turnstile-container {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
 :host ::ng-deep #turnstile-container>div,
 :host ::ng-deep #turnstile-container iframe {
-  width: 100% !important;
   max-width: 100%;
 }
 

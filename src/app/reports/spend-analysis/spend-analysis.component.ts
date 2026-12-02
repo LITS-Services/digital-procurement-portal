@@ -24,7 +24,8 @@ import {
   ApexLegend,
   ApexGrid,
   ApexNonAxisChartSeries,
-  ApexFill
+  ApexFill,
+  ApexResponsive
 } from 'ng-apexcharts';
 
 export type ChartOptions = {
@@ -41,6 +42,7 @@ export type ChartOptions = {
   labels?: string[];
   colors?: string[];
   fill?: ApexFill;
+  responsive?: ApexResponsive[];
 };
 
 @Component({
@@ -184,7 +186,19 @@ export class SpendAnalysisComponent implements OnInit {
       labels: { colors: '#64748B' },
       markers: { strokeWidth: 0 },
       itemMargin: { horizontal: 12, vertical: 4 }
-    }
+    },
+    responsive: [
+      {
+        breakpoint: 576,
+        options: {
+          chart: { height: 230 },
+          xaxis: { labels: { rotate: -35, rotateAlways: false, style: { fontSize: '10px', colors: '#64748B' } } },
+          yaxis: { labels: { offsetX: 0, style: { fontSize: '10px', colors: '#64748B' } } },
+          grid: { padding: { top: 4, left: 6, right: 8, bottom: 4 } },
+          legend: { fontSize: '11px', horizontalAlign: 'center', itemMargin: { horizontal: 8, vertical: 2 } }
+        }
+      }
+    ]
   };
 
   // Exhibit 2.2: Spend Composition
@@ -230,7 +244,19 @@ export class SpendAnalysisComponent implements OnInit {
       padding: { top: 4, left: 14, right: 16, bottom: 4 }
     },
     legend: { show: false },
-    tooltip: { y: { formatter: (val: any) => `${(Number(val) || 0).toLocaleString()} SAR` } }
+    tooltip: { y: { formatter: (val: any) => `${(Number(val) || 0).toLocaleString()} SAR` } },
+    responsive: [
+      {
+        breakpoint: 576,
+        options: {
+          chart: { height: 225 },
+          plotOptions: { bar: { columnWidth: '48%' } },
+          xaxis: { labels: { rotate: -25, style: { fontSize: '10px', colors: '#64748B' } } },
+          yaxis: { labels: { offsetX: 0, style: { fontSize: '10px', colors: '#64748B' } } },
+          grid: { padding: { top: 4, left: 6, right: 8, bottom: 4 } }
+        }
+      }
+    ]
   };
 
   constructor(

@@ -345,8 +345,8 @@ body.rtl,
 
 @media(max-width: 525px) {
   .header-navbar .navbar-container .notification-dropdown {
-    right: -2rem;
-    width: 350px !important;
+    right: 0;
+    width: min(350px, calc(100vw - 24px)) !important;
   }
 }
 

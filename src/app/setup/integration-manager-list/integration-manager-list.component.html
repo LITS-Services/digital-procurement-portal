@@ -9,28 +9,26 @@
 
       <div class="card cstm-ui-card">
         <div class="row">
-          <div class="col-md-12 row">
-            <div class="col-md-8">
-              <button class="btn btn-lg mr-1" type="button" (click)="homePage()">
+          <div class="col-12 cstm-action-bar d-flex align-items-center flex-wrap">
+            <button class="btn btn-lg me-1" type="button" (click)="homePage()">
               <img src="assets/img/svg-icons/back-icon.svg" class="btn-back-icon" alt="Back" />
             </button>
-              <span class="vl"></span>
+            <span class="vl"></span>
 
-              <button type="button" class="btn btn-sm cstm-ui-table-btn" (click)="onCreate()"
-                appPermission [appPermFormId]="FORM_IDS.INTEGRATION_MANAGER" [appPermDisable]="'write'">
-                <img src="assets/img/svg-icons/create-icon.svg" class="btn-action-icon" alt="" /><label>Create</label>
+            <button type="button" class="btn btn-sm cstm-ui-table-btn" (click)="onCreate()"
+              appPermission [appPermFormId]="FORM_IDS.INTEGRATION_MANAGER" [appPermDisable]="'write'">
+              <img src="assets/img/svg-icons/create-icon.svg" class="btn-action-icon" alt="" /><label class="btn-label">Create</label>
+            </button>
+
+            <ng-container *ngIf="chkBoxSelected?.length > 0">
+              <button *ngIf="!isEditButtonDisabled" type="button" class="btn btn-sm cstm-ui-table-btn" (click)="onEdit()">
+                <img src="assets/img/svg-icons/update-icon.svg" class="btn-action-icon" alt="" /><label class="btn-label">Update</label>
               </button>
 
-              <ng-container *ngIf="chkBoxSelected?.length > 0">
-                <button *ngIf="!isEditButtonDisabled" type="button" class="btn btn-sm cstm-ui-table-btn" (click)="onEdit()">
-                  <img src="assets/img/svg-icons/update-icon.svg" class="btn-action-icon" alt="" /><label>Update</label>
-                </button>
-
-                <button *ngIf="!isDeleteButtonDisabled" type="button" class="btn btn-sm cstm-ui-table-btn" (click)="onDelete()">
-                  <img src="assets/img/svg-icons/delete-icon.svg" class="btn-action-icon" alt="" /><label>Delete</label>
-                </button>
-              </ng-container>
-            </div>
+              <button *ngIf="!isDeleteButtonDisabled" type="button" class="btn btn-sm cstm-ui-table-btn" (click)="onDelete()">
+                <img src="assets/img/svg-icons/delete-icon.svg" class="btn-action-icon" alt="" /><label class="btn-label">Delete</label>
+              </button>
+            </ng-container>
           </div>
         </div>
       </div>
@@ -40,7 +38,7 @@
         <ngx-datatable #datatable (autoResize)="onAutoResize()" class="bootstrap core-bootstrap" [rows]="rows"
           [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [columns]="columns" [rowHeight]="'auto'"
           [limit]="pageSize" [count]="totalItems" [externalPaging]="true" [offset]="currentPage - 1"
-          (page)="onPageChange($event)" [scrollbarH]="isMobile" [loadingIndicator]="loading" [selected]="chkBoxSelected"
+          (page)="onPageChange($event)" [scrollbarH]="true" [loadingIndicator]="loading" [selected]="chkBoxSelected"
           [swapColumns]="false" [selectionType]="SelectionType.checkbox" (sort)="onSort($event)"
           (select)="customChkboxOnSelect($event)">
 

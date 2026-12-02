@@ -41,7 +41,7 @@
       <!-- Data Table -->
       <div class="pr-table-wrapper" appDatatableAutoResize [datatable]="datatable">
         <ngx-datatable #datatable class="bootstrap core-bootstrap" [rows]="vendorOnboardingData" [columnMode]="'force'"
-          [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [scrollbarH]="isMobile" [limit]="15"
+          [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [scrollbarH]="true" [limit]="15"
           [selected]="chkBoxSelected" [selectionType]="SelectionType.checkbox" (sort)="onSort($event)"
           (select)="customChkboxOnSelect($event)">
 
@@ -105,9 +105,9 @@
         </ngx-datatable-column> -->
 
           <!-- Description -->
-          <ngx-datatable-column name="Description" prop="description" [flexGrow]="2" [minWidth]="350">
+          <ngx-datatable-column name="Description" prop="description" [flexGrow]="2" [minWidth]="220">
             <ng-template ngx-datatable-cell-template let-value="value">
-              <span [ngbTooltip]="value">{{ value }}</span>
+              <span [ngbTooltip]="value" container="body" placement="auto">{{ value }}</span>
             </ng-template>
           </ngx-datatable-column>
 

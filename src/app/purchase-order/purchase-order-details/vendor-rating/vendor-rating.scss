@@ -10,6 +10,17 @@
   top: 280px;
   left: 613px;
 
+  @media (max-width: 991.98px) {
+    flex-wrap: wrap;
+    gap: 24px;
+    height: auto;
+    justify-content: center;
+
+    .vertical-divider {
+      display: none;
+    }
+  }
+
   // .summary-item {
   //   display: flex;
   //   flex-direction: column;

@@ -76,10 +76,11 @@
 
 
 
-@media (max-width: 576px) {
+@media (max-width: 991.98px) {
     .filter-search {
-        max-width: auto !important;
-        min-width: auto !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        width: 100%;
     }
 }
 

@@ -6,18 +6,18 @@
 
 <div class="modal-body">
     <div class="datatable-view animate-slide-in">
-        <ngx-datatable class="bootstrap" [rows]="receiversList" [columnMode]="ColumnMode.force" [headerHeight]="50"
-            [footerHeight]="50" [rowHeight]="'auto'" [selectionType]="SelectionType.checkbox"
+        <ngx-datatable class="bootstrap core-bootstrap" [rows]="receiversList" [columnMode]="ColumnMode.force" [headerHeight]="50"
+            [footerHeight]="50" [rowHeight]="'auto'" [scrollbarH]="true" [limit]="10" [selectionType]="SelectionType.checkbox"
             [(selected)]="chkBoxSelected">
 
             <!-- Full Name -->
-            <ngx-datatable-column name="Full Name" prop="fullName"></ngx-datatable-column>
+            <ngx-datatable-column name="Full Name" prop="fullName" [minWidth]="150"></ngx-datatable-column>
 
             <!-- Email -->
-            <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
+            <ngx-datatable-column name="Email" prop="email" [minWidth]="200"></ngx-datatable-column>
 
             <!-- Created Date -->
-            <ngx-datatable-column name="Created Date">
+            <ngx-datatable-column name="Created Date" [minWidth]="150">
                 <!-- <ng-template let-row="row" ngx-datatable-cell-template>
                     {{ row.createdOn | date:'short' }}
                 </ng-template> -->

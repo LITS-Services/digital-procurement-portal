@@ -205,9 +205,16 @@ footer.footer {
   }
 }
 
+@media (max-width: 1199.98px) {
+  .navbar-header,
+  .navbar-nav > li {
+    float: none;
+  }
+}
+
 @media (max-width: 320px) {
-  .navbar-right{
-    display: none;
+  .navbar-right {
+    display: flex;
   }
 }
 

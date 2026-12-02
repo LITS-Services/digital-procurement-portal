@@ -139,7 +139,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: calc(100vh - 140px);
+  min-height: calc(100vh - 140px);
+  height: auto;
+  padding: 16px;
 }
 
 form {

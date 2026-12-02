@@ -406,10 +406,18 @@ form label, .form-group label {
 
 @media (min-width: 576px) and (max-width: 991.98px) {
   .form-grid { --form-grid-cols: 2; }
+  .form-grid__item--address,
+  .form-grid__item--span {
+    grid-column: 1 / -1 !important;
+  }
 }
 
 @media (max-width: 575.98px) {
-  .form-grid { --form-grid-cols: 1; }
+  .form-grid { --form-grid-cols: 1 !important; }
+  .form-grid__item--address,
+  .form-grid__item--span {
+    grid-column: 1 / -1 !important;
+  }
 }
 
 

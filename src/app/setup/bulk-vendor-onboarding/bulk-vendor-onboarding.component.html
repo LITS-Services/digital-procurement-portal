@@ -125,12 +125,12 @@
                   </span> -->
                 </div>
 
-                <div class="d-flex align-items-center">
-                     <div class="d-flex col-md-6 pl-0 flex-wrap align-items-center mb-3">
-                  <div class="company-avatar mr-2 mb-2">
+                <div class="row align-items-center">
+                     <div class="d-flex col-12 col-md-6 flex-wrap align-items-center mb-3">
+                  <div class="company-avatar me-2 mb-2 flex-shrink-0">
                     {{ getInitials(company?.name) }}
                   </div>
-                  <div class="flex-grow-1 mb-2">
+                  <div class="flex-grow-1 mb-2" style="min-width: 0;">
                  
                     <div class="field-label extra-small">Company</div>
                     <div class="company-title" [title]="company?.name">
@@ -139,11 +139,11 @@
                   </div>
                 </div>
 
-                  <div class="d-flex col-md-6 pl-0 flex-wrap align-items-center mb-3">
-                  <div class="company-avatar mr-2 mb-2">
+                  <div class="d-flex col-12 col-md-6 flex-wrap align-items-center mb-3">
+                  <div class="company-avatar me-2 mb-2 flex-shrink-0">
                    <i class="fa fa-user-tie"></i>
                   </div>
-                  <div class="flex-grow-1 mb-2">
+                  <div class="flex-grow-1 mb-2" style="min-width: 0;">
                  
                     <div class="field-label extra-small">Vendor</div>
                     <div class="company-title" [title]="company?.users?.[0]?.userName">

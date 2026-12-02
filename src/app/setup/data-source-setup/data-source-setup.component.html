@@ -88,7 +88,7 @@
             [footerHeight]="50"
             [rowHeight]="55"
             [limit]="10"
-            [scrollbarH]="isMobile">
+            [scrollbarH]="true">
 
             <ngx-datatable-column name="Form" prop="label" [flexGrow]="2" [minWidth]="200" [sortable]="false">
               <ng-template ngx-datatable-cell-template let-row="row">
@@ -157,6 +157,7 @@
       <label class="font-weight-bold mb-1" style="font-size: 13px;">Form / Module</label>
       <ng-select
         #formSelect
+        appendTo="body"
         [items]="availableFormsToAdd"
         bindLabel="label"
         bindValue="key"

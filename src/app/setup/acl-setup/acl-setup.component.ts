@@ -130,7 +130,7 @@ export class AclSetupComponent implements OnInit {
 
   setupTableColumns() {
     this.columns = [
-      { name: 'Form', prop: 'formName', type: 'text', minWidth: 450 },
+      { name: 'Form', prop: 'formName', type: 'text', minWidth: 220 },
       { name: 'Read', prop: 'read', type: 'checkbox', minWidth: 100 },
       { name: 'Write', prop: 'write', type: 'checkbox', minWidth: 100 },
       { name: 'Delete', prop: 'delete', type: 'checkbox', minWidth: 100 }

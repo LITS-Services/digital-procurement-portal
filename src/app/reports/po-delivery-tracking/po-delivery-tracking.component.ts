@@ -101,7 +101,28 @@ export class PoDeliveryTrackingComponent implements OnInit {
           }
         }
       }
-    }
+    },
+    responsive: [
+      {
+        breakpoint: 576,
+        options: {
+          chart: { height: 240 },
+          legend: { fontSize: '11px', position: 'bottom' },
+          plotOptions: {
+            pie: {
+              donut: {
+                size: '64%',
+                labels: {
+                  name: { fontSize: '11px' },
+                  value: { fontSize: '15px' },
+                  total: { fontSize: '11px' }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
   };
 
   // Exhibit 1.2: Delivery Performance Trend
@@ -191,7 +212,19 @@ export class PoDeliveryTrackingComponent implements OnInit {
       y: {
         formatter: (val: any) => `${Math.round(Number(val) || 0)} deliveries`
       }
-    }
+    },
+    responsive: [
+      {
+        breakpoint: 576,
+        options: {
+          chart: { height: 230 },
+          legend: { position: 'bottom', horizontalAlign: 'center', fontSize: '11px' },
+          yaxis: { labels: { offsetX: 0, style: { fontSize: '10px', colors: '#64748B' } } },
+          xaxis: { labels: { style: { fontSize: '10px', colors: '#64748B' } } },
+          grid: { padding: { top: 4, left: 6, right: 8, bottom: 4 } }
+        }
+      }
+    ]
   };
 
   constructor(

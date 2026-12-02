@@ -790,6 +790,18 @@ ul.pagination .page-item:not(.active):not(.disabled) .page-link:hover {
   width: 100% !important;
 }
 
+@media (max-width: 1199.98px) {
+  .ngx-datatable:not(.scroll-horz) datatable-scroller,
+  .ngx-datatable.scroll-horz datatable-scroller {
+    width: auto !important;
+    min-width: 100% !important;
+  }
+
+  .ngx-datatable .datatable-body {
+    overflow-x: auto !important;
+  }
+}
+
 .ngx-datatable.scroll-horz datatable-scroller {
   min-width: 100% !important;
 }
@@ -1447,6 +1459,16 @@ body.vertical-overlay-menu .sticky-toolbar.sticky {
   left: 30px;
 }
 
+@media (max-width: 1199.98px) {
+  body.menu-hide .sticky-toolbar.sticky,
+  body.vertical-overlay-menu .sticky-toolbar.sticky,
+  .sticky-toolbar.sticky {
+    top: 64px;
+    left: 12px;
+    right: 12px;
+  }
+}
+
 
 .sticky-toolbar.sticky+.sticky-toolbar-target {
   margin-top: 72px !important;
@@ -1774,26 +1796,148 @@ label:has(input[type="checkbox"]) {
     white-space: nowrap;
   }
 
-  /* Footer layout: center pagination and stack nicely */
+  /* Footer layout: keep pagination cleanly right-aligned and wrapping on mobile */
+  .ngx-datatable .datatable-footer .datatable-footer-inner,
+  .ngx-datatable.bootstrap .datatable-footer .datatable-footer-inner,
   .core-bootstrap .datatable-footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    row-gap: 4px;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    row-gap: 6px !important;
+    column-gap: 8px !important;
+    padding: 8px 10px !important;
   }
 
-  /* Hide "0 selected /" on mobile if you don’t care about it */
-  .core-bootstrap .page-count {
+  .ngx-datatable .datatable-footer .datatable-pager,
+  .ngx-datatable.bootstrap .datatable-footer .datatable-pager {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+  }
+
+  .ngx-datatable .datatable-footer .datatable-pager .pager,
+  .ngx-datatable.bootstrap .datatable-footer .datatable-pager .pager {
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+  }
+
+  /* Hide "0 selected /" on mobile */
+  .core-bootstrap .page-count,
+  .ngx-datatable.bootstrap .page-count {
     display: none;
   }
 
-  /* Keep pager buttons 30x30 on mobile */
-  .core-bootstrap .datatable-pager li a {
-    width: 30px !important;
-    height: 30px !important;
-    min-width: 30px !important;
+  /* Keep pager buttons compact on mobile */
+  .core-bootstrap .datatable-pager li a,
+  .ngx-datatable.bootstrap .datatable-pager li a {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
     padding: 0 !important;
+    font-size: 12px !important;
+  }
+}
+
+/* ==========================================================================
+   Global Mobile & Tablet Responsiveness Safeguards (<1200px; 1200px+ untouched)
+   ========================================================================== */
+.table-responsive {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ngx-datatable .datatable-footer,
+.ngx-datatable.bootstrap .datatable-footer {
+  overflow: visible !important;
+}
+
+/* Safe Bootstrap 4 -> Bootstrap 5 utility fallbacks */
+.font-weight-bold { font-weight: 700 !important; }
+.font-weight-600 { font-weight: 600 !important; }
+.font-weight-500 { font-weight: 500 !important; }
+.text-right { text-align: right !important; }
+.text-left { text-align: left !important; }
+.btn-block { display: block; width: 100%; }
+.mr-1 { margin-right: 0.25rem !important; }
+.mr-2 { margin-right: 0.5rem !important; }
+.mr-3 { margin-right: 1rem !important; }
+.ml-1 { margin-left: 0.25rem !important; }
+.ml-2 { margin-left: 0.5rem !important; }
+.pl-0 { padding-left: 0 !important; }
+.pl-3 { padding-left: 1rem !important; }
+.pr-1 { padding-right: 0.25rem !important; }
+.badge-primary { background-color: #116aef !important; color: #ffffff !important; }
+.badge-secondary { background-color: #6c757d !important; color: #ffffff !important; }
+.badge-info { background-color: #0dcaf0 !important; color: #0f172a !important; }
+.badge-warning { background-color: #ffc107 !important; color: #0f172a !important; }
+.badge-light { background-color: #f1f5f9 !important; color: #334155 !important; }
+
+@media (max-width: 991.98px) {
+  .cstm-action-bar {
+    flex-wrap: wrap !important;
+    row-gap: 6px;
+    column-gap: 4px;
+  }
+
+  .cstm-action-bar .btn {
+    white-space: nowrap;
+  }
+
+  .cstm-action-bar .btn.btn-lg,
+  .back-btn,
+  .btn-back {
+    flex-shrink: 0;
+  }
+
+  .dropdown-menu {
+    max-width: calc(100vw - 24px);
+  }
+
+  .modal-dialog {
+    max-width: min(92vw, 720px);
+    margin: 0.75rem auto;
+  }
+
+  .ngx-datatable .datatable-footer .datatable-footer-inner,
+  .ngx-datatable.bootstrap .datatable-footer .datatable-footer-inner {
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    row-gap: 6px !important;
+  }
+
+  .ngx-datatable .datatable-footer .datatable-pager,
+  .ngx-datatable.bootstrap .datatable-footer .datatable-pager {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+  }
+
+  .ngx-datatable .datatable-footer .datatable-pager .pager,
+  .ngx-datatable.bootstrap .datatable-footer .datatable-pager .pager {
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .modal-dialog {
+    max-width: calc(100vw - 24px) !important;
+    margin: 0.75rem auto !important;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .modal-footer > * {
+    margin: 0 !important;
   }
 }
 

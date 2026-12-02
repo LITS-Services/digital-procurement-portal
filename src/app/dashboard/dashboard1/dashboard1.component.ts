@@ -100,6 +100,7 @@ export type SpendChartOptions = {
   theme: ApexTheme;
   legend: ApexLegend;
   colors: string[];
+  responsive?: ApexResponsive[];
 };
 
 export type SpendDonutOptions = {
@@ -599,6 +600,32 @@ export class Dashboard1Component implements OnInit, AfterViewInit {
       theme: {
         mode: 'light',
       },
+      responsive: [
+        {
+          breakpoint: 576,
+          options: {
+            chart: { height: 230 },
+            xaxis: {
+              labels: {
+                rotate: -35,
+                style: { fontSize: '10px', colors: '#64748B' },
+              },
+            },
+            yaxis: {
+              labels: {
+                offsetX: 0,
+                style: { fontSize: '10px', colors: '#64748B' },
+              },
+            },
+            grid: { padding: { top: 4, left: 6, right: 8, bottom: 4 } },
+            legend: {
+              fontSize: '11px',
+              horizontalAlign: 'center',
+              itemMargin: { horizontal: 8, vertical: 2 },
+            },
+          },
+        },
+      ],
     };
   }
 

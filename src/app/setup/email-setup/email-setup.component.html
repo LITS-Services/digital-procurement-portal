@@ -12,7 +12,7 @@
       <!-- Action Pane -->
       <div class="card cstm-ui-card">
         <div class="row">
-          <div class="col-md-12 d-flex justify-content-between align-items-center">
+          <div class="col-12 d-flex justify-content-between align-items-center cstm-action-bar flex-wrap">
             <div>
               <button class="btn btn-lg mr-1" type="button" (click)="homePage()">
               <img src="assets/img/svg-icons/back-icon.svg" class="btn-back-icon" alt="Back" />
@@ -83,7 +83,7 @@
       <div class="pr-table-wrapper" appDatatableAutoResize [datatable]="datatable">
         <ngx-datatable #datatable class="bootstrap core-bootstrap" [rows]="rows" [columnMode]="'force'"
           [headerHeight]="50" [footerHeight]="50" [columns]="columns" rowHeight="auto" [limit]="10"
-          [scrollbarH]="isMobile" [loadingIndicator]="loading" [selected]="chkBoxSelected" [swapColumns]="false"
+          [scrollbarH]="true" [loadingIndicator]="loading" [selected]="chkBoxSelected" [swapColumns]="false"
           [selectionType]="SelectionType.checkbox" (sort)="onSort($event)" (select)="customChkboxOnSelect($event)">
           <!-- Checkbox Column -->
           <ngx-datatable-column [width]="50" [sortable]="false" [canAutoResize]="false" [draggable]="false"

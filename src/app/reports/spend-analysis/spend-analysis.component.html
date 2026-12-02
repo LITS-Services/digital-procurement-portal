@@ -149,7 +149,7 @@
                 [stroke]="spendTrendChart.stroke" [fill]="spendTrendChart.fill"
                 [colors]="spendTrendChart.colors" [grid]="spendTrendChart.grid"
                 [tooltip]="spendTrendChart.tooltip" [legend]="spendTrendChart.legend"
-                [dataLabels]="spendTrendChart.dataLabels">
+                [dataLabels]="spendTrendChart.dataLabels" [responsive]="spendTrendChart.responsive">
               </apx-chart>
               <div *ngIf="!loadingCharts && !spendTrendChart.series?.length" class="chart-empty-placeholder">
                 No trend data for this period.
@@ -197,7 +197,8 @@
                 [xaxis]="spendCompositionChart.xaxis" [yaxis]="spendCompositionChart.yaxis"
                 [colors]="spendCompositionChart.colors" [plotOptions]="spendCompositionChart.plotOptions"
                 [grid]="spendCompositionChart.grid" [legend]="spendCompositionChart.legend"
-                [tooltip]="spendCompositionChart.tooltip" [dataLabels]="spendCompositionChart.dataLabels">
+                [tooltip]="spendCompositionChart.tooltip" [dataLabels]="spendCompositionChart.dataLabels"
+                [responsive]="spendCompositionChart.responsive">
               </apx-chart>
               <div *ngIf="!loadingCharts && !spendCompositionChart.series?.length" class="chart-empty-placeholder">
                 No spend composition data.

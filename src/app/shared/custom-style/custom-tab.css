@@ -95,13 +95,52 @@
   box-shadow: none !important;
 }
 
-@media (max-width: 576px) {
+@media (max-width: 991.98px) {
   .custom-tabs {
-    overflow: scroll !important;
-    white-space: nowrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    white-space: normal !important;
   }
 
-  .bids-tab{
+  .custom-tabs nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 4px 0 !important;
+  }
+
+  .custom-tabs .custom-style-tab {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding: 0.55rem 0.9rem !important;
+    border-radius: 8px !important;
+    font-size: 0.8rem !important;
+    text-align: center !important;
+    background: #ffffff !important;
+    border: 1px solid #d7e3f7 !important;
+    color: #4188f2 !important;
+  }
+
+  .custom-tabs .custom-style-tab::after {
+    display: none !important;
+    content: none !important;
+    transform: none !important;
+  }
+
+  .custom-tabs .custom-style-tab.tab-current {
+    background: #4188f2 !important;
+    border-color: #4188f2 !important;
+    color: #ffffff !important;
+  }
+
+  .custom-tabs .custom-style-tab:hover:not(.tab-current):not(.disabled):not(:disabled) {
+    background: #eef5ff !important;
+  }
+
+  .bids-tab {
+    flex-wrap: wrap !important;
     row-gap: 8px !important;
+    column-gap: 6px !important;
   }
 }

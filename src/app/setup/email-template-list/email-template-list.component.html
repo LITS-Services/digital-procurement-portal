@@ -127,7 +127,7 @@
 
         <!-- Dynamic Columns from TS -->
         <ngx-datatable-column *ngFor="let col of columns" [name]="col.name" [prop]="col.prop"
-          [width]="col.width || 100">
+          [width]="col.width || 180" [minWidth]="col.minWidth || 150">
         </ngx-datatable-column>
 
       </ngx-datatable>

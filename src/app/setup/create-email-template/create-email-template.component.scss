@@ -457,23 +457,26 @@
 
   /* Floating Glass Toolbar */
   .floating-toolbar {
-    width: 97%;
+    width: calc(100% - 24px);
+    max-width: 100%;
     position: sticky;
     top: 12px;
     z-index: 10;
     margin: 12px;
-    padding: 8px 16px;
+    padding: 8px 12px;
     background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(14px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 14px;
     box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
-    display: inline-flex;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 4px;
 
     .toolbar-group {
       display: flex;
+      flex-wrap: wrap;
       gap: 2px;
     }
 
@@ -537,6 +540,12 @@
     line-height: 1.7;
     color: #1e293b;
     outline: none;
+
+    @media (max-width: 767.98px) {
+      min-height: 300px;
+      padding: 14px 16px 24px 16px;
+      font-size: 14px;
+    }
 
     &[placeholder]:empty:before {
       content: attr(placeholder);

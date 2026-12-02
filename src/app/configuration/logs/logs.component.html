@@ -6,7 +6,7 @@
 
 <div class="row mt-3">
   <div class="col-12">
-    <div class="d-flex justify-content-between align-items-end">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
       <div class="custom-tabs flex-grow-1 mr-3">
         <nav>
           <button type="button" class="custom-style-tab" [ngClass]="{ 'tab-current': selectedTab === 'exception' }"
@@ -59,7 +59,7 @@
     </div>
 
     <div class="d-flex filter-btns-div">
-      <div class="dropdown filter-dropdown" ngbDropdown>
+      <div class="dropdown filter-dropdown" ngbDropdown container="body" placement="bottom-end">
         <button class="btn btn-sm filter-btn dropdown-toggle" type="button" ngbDropdownToggle>
           <span class="filter-label">{{ !statusTouched ? getFilterLabel() : selectedStatusLabel }}</span>
           <i class="ft-chevron-down"></i>

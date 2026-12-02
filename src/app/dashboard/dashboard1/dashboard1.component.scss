@@ -893,6 +893,11 @@
 
 .cardHeight {
   height: 265px !important;
+
+  @media (max-width: 991.98px) {
+    height: auto !important;
+    min-height: 220px;
+  }
 }
 
 /* stat-card variants */
@@ -1399,6 +1404,26 @@
 
   .monthly-expenses-body {
     gap: 8px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .panel-card__body--flush {
+    max-height: none;
+  }
+
+  .monthly-expenses-chart {
+    flex-basis: 180px;
+    width: 180px;
+    height: 180px;
+  }
+}
+
+@media (max-width: 576px) {
+  .monthly-expenses-chart {
+    flex-basis: 140px;
+    width: 140px;
+    height: 140px;
   }
 }
 

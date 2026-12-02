@@ -83,7 +83,7 @@ export class EmailSetupComponent implements OnInit, OnDestroy {
 
     this.columns = [
       { prop: 'receiverEmail', name: 'Receiver Email', minWidth: 120 },
-      { prop: 'requestStatusName', name: 'Request Status', minWidth: 50, },
+      { prop: 'requestStatusName', name: 'Request Status', minWidth: 140 },
       { prop: 'createdDate', name: 'Date', minWidth: 100 }
     ];
   }

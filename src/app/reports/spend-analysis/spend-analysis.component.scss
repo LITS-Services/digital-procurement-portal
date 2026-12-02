@@ -515,6 +515,27 @@
   }
 }
 
+@media (max-width: 767.98px) {
+  .ledger-search-box {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .chart-skeleton__footer {
+    flex-wrap: wrap;
+    padding-left: 12px !important;
+    gap: 8px;
+  }
+
+  .vl {
+    display: none;
+  }
+}
+
+tfoot tr.table-subtotal-row td {
+  white-space: nowrap;
+}
+
 @media print {
 
   .no-print,

@@ -233,7 +233,15 @@
   background: #fff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   border-bottom: 1px solid #e5e5e5;
-  padding: 8px 1.5rem;  
+  padding: 8px 1.5rem;
+
+  @media (max-width: 1199.98px) {
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    padding: 8px 12px;
+  }
 }
 
 .file-summary-inner {

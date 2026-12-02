@@ -15,7 +15,7 @@
     }
     .ngx-datatable.scroll-horz .datatable-body {
         -webkit-overflow-scrolling: touch !important;
-        overflow-x: hidden !important;
+        overflow-x: auto !important;
     }
   }
  
@@ -39,8 +39,8 @@
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Add shadow */
     }
     
-    ::ng-deep .ngx-datatable.scroll-horz .datatable-body {
-        overflow-x: hidden !important;
+    :host ::ng-deep .ngx-datatable.scroll-horz .datatable-body {
+        overflow-x: auto !important;
     }
 
     // .ngx-datatable ::ng-deep .datatable-footer .selected-count .page-count {
@@ -218,6 +218,12 @@
 
 @media (max-width: 992px) {
   .vendor-picker .picker-grid { grid-template-columns: 1fr; }
+
+  .panel {
+    min-height: 0;
+    height: auto !important;
+    max-height: none;
+  }
 }
 
 .chip-locked {

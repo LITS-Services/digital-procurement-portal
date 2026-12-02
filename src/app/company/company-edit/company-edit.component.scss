@@ -72,6 +72,34 @@
   }
 }
 
+@media (max-width: 991.98px) {
+  .custom-tabs {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+
+    nav {
+      display: inline-flex !important;
+      min-width: max-content !important;
+      justify-content: flex-start !important;
+      width: auto !important;
+    }
+
+    .custom-style-tab {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      min-width: max-content !important;
+      padding: 8px 16px !important;
+      font-size: 12px !important;
+      white-space: nowrap !important;
+
+      span {
+        white-space: nowrap !important;
+      }
+    }
+  }
+}
+
 .accordion-section ::ng-deep .accordion .card .card-header {
     border-bottom: 1px solid #D7D7D7 !important;
 }

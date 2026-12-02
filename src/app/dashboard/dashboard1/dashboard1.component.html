@@ -184,7 +184,7 @@
                   </span>
                   <i class="ft ft-chevron-down chart-range-icon"></i>
                 </button>
-                <div class="dropdown-menu dropdown-menu-right chart-range-menu shadow-sm" ngbDropdownMenu aria-labelledby="rfqRangeDropdown">
+                <div class="dropdown-menu dropdown-menu-end chart-range-menu shadow-sm" ngbDropdownMenu aria-labelledby="rfqRangeDropdown">
                   <button type="button" class="dropdown-item chart-range-item" [class.active]="activeRange === 'month'" (click)="changeRange('month')">
                     <span>Month</span>
                     <i *ngIf="activeRange === 'month'" class="ft ft-check chart-check-icon"></i>
@@ -208,7 +208,8 @@
                   [chart]="spendChartOptions.chart" [xaxis]="spendChartOptions.xaxis" [yaxis]="spendChartOptions.yaxis"
                   [stroke]="spendChartOptions.stroke" [dataLabels]="spendChartOptions.dataLabels"
                   [fill]="spendChartOptions.fill" [grid]="spendChartOptions.grid" [tooltip]="spendChartOptions.tooltip"
-                  [theme]="spendChartOptions.theme" [legend]="spendChartOptions.legend">
+                  [theme]="spendChartOptions.theme" [legend]="spendChartOptions.legend"
+                  [responsive]="spendChartOptions.responsive">
                 </apx-chart>
               </div>
             </div>

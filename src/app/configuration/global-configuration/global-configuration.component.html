@@ -13,21 +13,20 @@
             <!-- Action Pane -->
             <div class="card cstm-ui-card">
                 <div class="row">
-                    <div class="col-md-12 row">
-                        <div class="col-md-5">
-                            <button class="btn btn-lg mr-1 " type="button" (click)="homePage()">
-                                <img src="assets/img/svg-icons/back-icon.svg" class="btn-back-icon" alt="Back" /></button>
-                            <span class="vl"></span>
-                            <button type="button" class="btn btn-sm cstm-ui-table-btn"
-                                ngbTooltip="Create new Global Configuration" (click)="openEmpDetails()" appPermission
-                                [appPermFormId]="FORM_IDS.GLOBAL_CONFIGURATION" [appPermDisable]="'write'">
-                                <img src="assets/img/svg-icons/create-icon.svg" class="btn-action-icon" alt="" /><label>Create</label>
-                            </button>
-                            <button *ngIf="!isEditButtonDisabled" type="button" class="btn btn-sm cstm-ui-table-btn" (click)="onUpdate()"
-                                appPermission [appPermFormId]="FORM_IDS.GLOBAL_CONFIGURATION"
-                                [appPermDisable]="'write'" [appPermHide]="true">
-                                <img src="assets/img/svg-icons/update-icon.svg" class="btn-action-icon" alt="" /><label>Update</label>
-                            </button>
+                    <div class="col-12 cstm-action-bar d-flex align-items-center flex-wrap">
+                        <button class="btn btn-lg me-1" type="button" (click)="homePage()">
+                            <img src="assets/img/svg-icons/back-icon.svg" class="btn-back-icon" alt="Back" /></button>
+                        <span class="vl"></span>
+                        <button type="button" class="btn btn-sm cstm-ui-table-btn"
+                            ngbTooltip="Create new Global Configuration" container="body" placement="auto" (click)="openEmpDetails()" appPermission
+                            [appPermFormId]="FORM_IDS.GLOBAL_CONFIGURATION" [appPermDisable]="'write'">
+                            <img src="assets/img/svg-icons/create-icon.svg" class="btn-action-icon" alt="" /><label class="btn-label">Create</label>
+                        </button>
+                        <button *ngIf="!isEditButtonDisabled" type="button" class="btn btn-sm cstm-ui-table-btn" (click)="onUpdate()"
+                            appPermission [appPermFormId]="FORM_IDS.GLOBAL_CONFIGURATION"
+                            [appPermDisable]="'write'" [appPermHide]="true">
+                            <img src="assets/img/svg-icons/update-icon.svg" class="btn-action-icon" alt="" /><label class="btn-label">Update</label>
+                        </button>
 
                             <!-- <button type="button" class="btn btn-sm cstm-ui-table-btn" (click)="openDeleteModal()"
                                 [disabled]="isDeleteButtonDisabled">
@@ -38,8 +37,6 @@
                                 (click)="onView()">
                                 <i class="ft-eye"></i><label class="ml-1 mt-1">View</label>
                             </button> -->
-                        </div>
-
                         <!-- <button type="reset" class="btn btn-sm" [disabled]="isOpenButtonDisabled">
                             <i class="ft-check"></i><label class="ml-1 mt-1" for="">Approval</label>
                         </button> -->
@@ -53,7 +50,7 @@
                     [rows]="globalConfigData" [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50"
                     [columns]="columns" [rowHeight]="'auto'" [limit]="pageSize" [count]="totalItems"
                     [externalPaging]="true" [offset]="currentPage - 1" (page)="onPageChange($event)"
-                    [scrollbarH]="isMobile" [loadingIndicator]="loading" [selected]="chkBoxSelected"
+                    [scrollbarH]="true" [loadingIndicator]="loading" [selected]="chkBoxSelected"
                     [swapColumns]="false" [selectionType]="SelectionType.checkbox" (sort)="onSort($event)"
                     (select)="customChkboxOnSelect($event)">
                     <ngx-datatable-column [width]="50" [sortable]="false" [canAutoResize]="false" [draggable]="false"

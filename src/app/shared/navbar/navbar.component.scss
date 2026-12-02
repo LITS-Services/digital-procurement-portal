@@ -205,7 +205,7 @@ html[dir="rtl"] .nav-search-wrapper .search-input-wrapper {
   top: calc(100% + 10px);
   right: 0;
   /* align bottom-right to bell */
-  width: 300px;
+  width: min(300px, calc(100vw - 24px));
   max-height: 70vh;
   display: flex;
   flex-direction: column;
@@ -413,6 +413,40 @@ html[dir="rtl"] .nav-search-wrapper .search-input-wrapper {
 }
 
 /* Responsive: narrow width on small screens */
+@media (max-width: 991.98px) {
+  .notif-panel {
+    width: min(300px, calc(100vw - 24px));
+    max-height: min(70vh, calc(100dvh - 80px));
+  }
+
+  .header-navbar .entity-switcher {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .header-navbar .entity-trigger {
+    max-width: min(220px, 42vw);
+    min-width: 0;
+  }
+
+  .header-navbar .entity-label {
+    max-width: min(150px, 32vw);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-navbar .search-panel {
+    max-width: calc(100vw - 24px);
+    width: min(340px, calc(100vw - 24px));
+  }
+
+  .header-navbar .user-profile-menu,
+  .header-navbar .entity-menu {
+    max-width: calc(100vw - 32px);
+  }
+}
+
 @media (max-width: 480px) {
   .notif-panel {
    position: fixed;               /* detach from bell, attach to viewport */
@@ -481,6 +515,35 @@ html[dir="rtl"] .nav-search-wrapper .search-input-wrapper {
 
   .header-navbar .search-input-wrapper {
     display: none;
+
+    &.expanded {
+      display: flex !important;
+      position: fixed;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      width: auto !important;
+      max-width: calc(100vw - 24px) !important;
+      z-index: 1060;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      border-radius: 10px;
+    }
+  }
+
+  .header-navbar .search-panel {
+    position: fixed;
+    top: 56px;
+    left: 12px;
+    right: 12px;
+    width: auto !important;
+    max-width: calc(100vw - 24px);
+    z-index: 1065;
+  }
+
+  .header-navbar .user-profile-menu {
+    right: 0 !important;
+    left: auto !important;
+    max-width: calc(100vw - 24px);
   }
 
   .header-navbar .icon-buttons {
@@ -528,11 +591,11 @@ html[dir="rtl"] .nav-search-wrapper .search-input-wrapper {
   .header-navbar .entity-trigger {
     height: 36px;
     padding: 0 10px;
-    max-width: 180px;
+    max-width: min(140px, 38vw);
   }
 
   .header-navbar .entity-label {
-    max-width: 110px;
+    max-width: min(90px, 28vw);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -557,7 +620,7 @@ html[dir="rtl"] .nav-search-wrapper .search-input-wrapper {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  width: 340px;
+  width: min(340px, calc(100vw - 24px));
   background: #ffffff;
   border-radius: 18px;
   border: 1px solid #e5e7f1;

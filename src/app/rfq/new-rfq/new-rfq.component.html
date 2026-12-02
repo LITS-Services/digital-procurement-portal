@@ -204,7 +204,7 @@
           <form [formGroup]="newRfqForm" (ngSubmit)="submitForm()">
             <div class="row gx-2">
   
-              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6">
+              <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group mb-2">
                   <label>RFQ No.</label>
                   <input type="text" formControlName="rfqNo" class="form-control custom-input" disabled />
@@ -213,7 +213,7 @@
 
              
   
-              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6">
+              <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group mb-2">
                   <label>PR No.</label>
                   <input type="text" formControlName="purchaseRequestNo" placeholder="Enter PR No."
@@ -221,7 +221,7 @@
                 </div>
               </div>
 
-               <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6">
+               <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group mb-2">
               <label class="d-flex align-items-center mr-2 w-100" [ngbTooltip]="entityHint">
                 <span class="mr-2">Entity</span>
@@ -244,14 +244,14 @@
                 </div>
               </div>
   
-              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6">
+              <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group mb-2">
                   <label>Status</label>
                   <input type="text" formControlName="status" class="form-control custom-input" disabled />
                 </div>
               </div>
   
-              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6">
+              <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group mb-2">
                   <label>Owner</label>
                   <input type="text" formControlName="owner"
@@ -259,7 +259,7 @@
                 </div>
               </div>
   
-              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6">
+              <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group mb-2">
                   <label>Date</label>
                   <input type="date" class="form-control custom-input" formControlName="date" />
@@ -268,7 +268,7 @@
   
               
   
-              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6">
+              <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group mb-2">
                   <label>Delivery Location</label>
                   <input type="text" formControlName="deliveryLocation" placeholder="Enter Delivery Location"
@@ -276,7 +276,7 @@
                 </div>
               </div>
   
-              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6">
+              <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group mb-2">
                   <label>Quote Start</label><span class="text-danger">*</span>
                   <input type="date" class="form-control  custom-input" formControlName="startDate" />
@@ -286,7 +286,7 @@
                 </div>
               </div>
   
-              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6">
+              <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group mb-2">
                   <label>Quote End</label><span class="text-danger">*</span>
                   <input type="date" class="form-control  custom-input" formControlName="endDate" />
@@ -296,7 +296,7 @@
                 </div>
               </div>
 
-              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6">
+              <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group mb-2 phone-field-wrapper">
                   <label>Contact</label>
                   <app-phone-number-input
@@ -319,7 +319,7 @@
                 </div>
               </div>
   
-              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6">
+              <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group mb-2">
                   <label>Title</label>
                   <input type="text" placeholder="Enter Title" class="form-control custom-input"
@@ -327,7 +327,7 @@
                 </div>
               </div>
   
-              <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6">
+              <div class="col-12 col-sm-6 col-md-4 col-lg-4">
                 <div class="form-group mb-2">
                   <label>Comment</label>
                   <textarea name="" type="text" formControlName="comment" placeholder="Enter Comments"
@@ -377,7 +377,7 @@
           Insert
         </button>
 
-        <div class="col-6 d-flex align-items-center" style="min-height: 38px;">
+        <div class="col-12 col-sm-6 d-flex align-items-center" style="min-height: 38px;">
           <div class="form-check-inline">
             <label class="form-check-label me-1 mb-0">
               <input
@@ -391,7 +391,7 @@
           </div>
         </div>
 
-        <div class="col-6 d-flex align-items-center" style="min-height: 38px;">
+        <div class="col-12 col-sm-6 d-flex align-items-center" style="min-height: 38px;">
           <div class="form-check-inline">
             <label class="form-check-label me-1 mb-0">
               <input
@@ -527,7 +527,7 @@
     <!-- Datatable -->
       @if(datatableVisible){
       <ngx-datatable class="bootstrap core-bootstrap" autoResize (autoResize)="onAutoResize()" [rows]="newQuotationItemData" [columnMode]="'force'"
-        [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="5"   [scrollbarH]="isMobile">
+        [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="5"   [scrollbarH]="true">
         <!-- Select -->
         <ngx-datatable-column *ngIf="purchaseRequestId" cellClass="datatable-checkbox-cell"
           headerClass="datatable-checkbox-cell" name="Select" [width]="60" [sortable]="false" [canAutoResize]="false"

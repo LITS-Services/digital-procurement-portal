@@ -128,18 +128,18 @@
 
             <!-- Selected Receivers Table -->
             <div class="card" *ngIf="receiverRows.length > 0">
-                <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <h5 class="card-title mb-0">
-                        <i class="ft-users mr-1"></i>
+                        <i class="ft-users me-1"></i>
                         Selected Request Receivers
                     </h5>
                     <span class="badge badge-primary">{{ receiverRows.length }} user(s)</span>
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
-                        <ngx-datatable class="bootstrap table-striped" [rows]="receiverRows"
+                        <ngx-datatable class="bootstrap core-bootstrap table-striped" [rows]="receiverRows"
                             [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'"
-                            [limit]="10" [selectionType]="SelectionType.single" [scrollbarH]="false">
+                            [limit]="10" [selectionType]="SelectionType.single" [scrollbarH]="true">
 
                             <!-- User Name Column -->
                             <ngx-datatable-column name="User Name" prop="userName" [minWidth]="150">

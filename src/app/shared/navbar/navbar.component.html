@@ -4,7 +4,7 @@
   config?.layout.navbar.type === 'Fixed', 'fixed-top': isSmallScreen && menuPosition === 'Top'}">
   <div class="container-fluid navbar-wrapper">
     <div class="navbar-header d-flex">
-      <div class="navbar-toggle menu-toggle d-xl-none d-block float-left align-items-center justify-content-center"
+      <div class="navbar-toggle menu-toggle d-xl-none d-block float-start align-items-center justify-content-center"
         data-toggle="collapse" (click)="toggleSidebar()">
         <i class="ft-menu font-medium-3"></i>
       </div>
@@ -135,7 +135,7 @@
                       *ngFor="let n of notifications" (click)="onNotifClick(n)">
                       <div class="row-1">
                         <div class="title text-ellipsis d-flex align-items-center">{{ n.title }}
-                          <span *ngIf="n.status === 0" class="dot-unread ml-1"></span>
+                          <span *ngIf="n.status === 0" class="dot-unread ms-1"></span>
                         </div>
                         <span [container]="'body'" [ngbTooltip]="n.createdOn | date: 'short'" class="time">{{
                           n.timeAgo }}</span>
@@ -150,16 +150,16 @@
                 </div>
 
                 <div class="panel-footer">
-                  <button class="btn btn-markasread" (click)="markAllAsRead()"><i class="ft ft-check ml-2"></i>Mark all as read</button>
+                  <button class="btn btn-markasread" (click)="markAllAsRead()"><i class="ft ft-check me-2"></i>Mark all as read</button>
                   <button class="btn btn-clearall" (click)="clearAllNotification()"><i
-                      class="ft ft-trash-2 ml-2"></i>Clear all</button>
+                      class="ft ft-trash-2 me-2"></i>Clear all</button>
                 </div>
               </div>
             </div>
 
           </div>
 
-          <li class="dropdown nav-item me-1" placement="bottom-left" display="static" ngbDropdown
+          <li class="dropdown nav-item me-1" placement="bottom-end" display="static" ngbDropdown
             [ngClass]="{ 'user-loading': isUserLoading }">
             <a class="nav-link dropdown-toggle user-dropdown d-flex align-items-end" id="dropdownBasic2"
               href="javascript:;" data-toggle="dropdown" ngbDropdownToggle>
@@ -176,7 +176,7 @@
                 </div>
               </div>
             </a>
-            <div class="dropdown-menu dropdown-menu-right user-profile-menu m-0" aria-labelledby="dropdownBasic2"
+            <div class="dropdown-menu dropdown-menu-end user-profile-menu m-0" aria-labelledby="dropdownBasic2"
               ngbDropdownMenu>
 
               <a class="dropdown-item user-profile-item" routerLink="/pages/profile">
