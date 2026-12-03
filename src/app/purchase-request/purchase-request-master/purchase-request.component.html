@@ -50,7 +50,9 @@
                 </button>
               </ng-container>
 
-              <button type="button" class="btn btn-sm cstm-ui-table-btn" [disabled]="syncLoading" (click)="onSyncNow()">
+              <button *ngIf="canSyncPurchaseRequests" type="button" class="btn btn-sm cstm-ui-table-btn" [disabled]="syncLoading"
+                appPermission [appPermFormId]="FORM_IDS.PURCHASE_REQUEST_SYNC" [appPermDisable]="'read'" [appPermHide]="true"
+                (click)="onSyncNow()">
                 <img src="assets/img/svg-icons/Sync_icon.svg" class="btn-action-icon" alt="" />
                 <label class="btn-label">Sync Now</label>
               </button>

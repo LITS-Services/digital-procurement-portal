@@ -1,30 +1,30 @@
-<!--Login Page Starts-->
-<section id="login">
-    <div class="row auth-height full-height-vh m-0">
-        <div class="col-12 d-flex align-items-center justify-content-center">
-            <div class="card">
-                <div class="card-content">
-                    <div class="card-body auth-img">
-                        <div class="row m-0">
-                            <!-- <div class="col-lg-6 d-none d-lg-flex justify-content-center align-items-center auth-img-bg p-3">
-                <img src="assets/img/gallery/login.png" alt="" class="img-fluid" width="300" height="230">
-              </div> -->
-                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-12 py-3">
-                                <div class="text-center mb-2">
-                                    <img class="login-logo" src="assets/img/logos/hts-logo.png" alt="HTS Procurement & Sourcing">
-                                </div>
+<!-- Auth Split-Screen Layout -->
+<main id="login" class="auth-shell">
+  <!-- Left Full-Bleed Photographic Panel -->
+  <aside class="auth-media-panel" aria-hidden="true">
+    <div class="auth-media-photo"></div>
+    <div class="auth-media-scrim"></div>
 
-                                <router-outlet></router-outlet>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="semi-circle-img"></div>
+    <div class="auth-media-top">
+      <div class="auth-media-logo-badge">
+        <img class="auth-media-logo" src="assets/img/logos/hts-logo.png" alt="HTS Procurement &amp; Sourcing">
+      </div>
     </div>
 
+    <div class="auth-media-caption">
+      <p class="auth-media-title">Digital Procurement Portal</p>
+      <p class="auth-media-subtitle">Enterprise sourcing, RFQs, and supplier operations.</p>
+    </div>
+  </aside>
 
+  <!-- Right Open White Canvas -->
+  <section class="auth-form-panel" aria-label="Authentication">
+    <div class="auth-form-inner">
+      <div class="auth-mobile-logo-wrap">
+        <img class="login-logo" src="assets/img/logos/hts-logo.png" alt="HTS Procurement &amp; Sourcing">
+      </div>
 
-</section>
+      <router-outlet></router-outlet>
+    </div>
+  </section>
+</main>

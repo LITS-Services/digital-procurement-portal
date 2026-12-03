@@ -20,5 +20,6 @@ export const FORM_IDS = {
     DATA_SOURCE: 20,
     SPEND_ANALYSIS_REPORT: 21,
     PO_DELIVERY_TRACKING_REPORT: 22,
-    INTEGRATION_LOGS: '/configuration/integration-logs'
+    INTEGRATION_LOGS: '/configuration/integration-logs',
+    PURCHASE_REQUEST_SYNC: '/purchase-request/sync'
 } as const;

@@ -118,7 +118,7 @@ export class PermissionService {
             return false;
         }
 
-        if (this.isSuperAdmin()) {
+        if (this.isSuperAdmin() && this.permsByForm.size === 0) {
             return true;
         }
 

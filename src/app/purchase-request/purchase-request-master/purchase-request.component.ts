@@ -546,7 +546,16 @@ export class PurchaseRequestComponent implements OnInit {
     });
   }
 
+  get canSyncPurchaseRequests(): boolean {
+    return this.permissionService.can(FORM_IDS.PURCHASE_REQUEST_SYNC, 'read');
+  }
+
   onSyncNow(): void {
+    if (!this.permissionService.can(FORM_IDS.PURCHASE_REQUEST_SYNC, 'read')) {
+      this.toastr.error('You do not have permission to sync Purchase Requests.');
+      return;
+    }
+
     if (this.syncLoading) return;
 
     this.syncLoading = true;

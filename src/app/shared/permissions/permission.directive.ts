@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, Input, OnChanges, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { Directive, ElementRef, HostListener, Input, OnChanges, OnDestroy, OnInit, Renderer2, RendererStyleFlags2 } from '@angular/core';
 import { PermissionService } from './permission.service';
 import { DataSourceService } from '../services/data-source.service';
 import { Subscription } from 'rxjs';
@@ -19,6 +19,7 @@ export class PermissionDirective implements OnInit, OnChanges, OnDestroy {
 
     private allowed = false;
     private dsSub?: Subscription;
+    private permsSub?: Subscription;
 
     constructor(
         private el: ElementRef,
@@ -31,6 +32,9 @@ export class PermissionDirective implements OnInit, OnChanges, OnDestroy {
         this.dsSub = this.dataSource.state$.subscribe(() => {
             this.update();
         });
+        this.permsSub = this.perms.permsSubject.subscribe(() => {
+            this.update();
+        });
     }
 
     ngOnChanges(): void {
@@ -39,6 +43,7 @@ export class PermissionDirective implements OnInit, OnChanges, OnDestroy {
 
     ngOnDestroy(): void {
         this.dsSub?.unsubscribe();
+        this.permsSub?.unsubscribe();
     }
 
     private update(): void {
@@ -49,7 +54,7 @@ export class PermissionDirective implements OnInit, OnChanges, OnDestroy {
 
         if (!dsAllowed) {
             this.allowed = false;
-            this.rnd.setStyle(this.el.nativeElement, 'display', 'none');
+            this.rnd.setStyle(this.el.nativeElement, 'display', 'none', RendererStyleFlags2.Important);
             return;
         }
 
@@ -57,7 +62,11 @@ export class PermissionDirective implements OnInit, OnChanges, OnDestroy {
 
         if (this.appPermHide) {
             // Hide entirely
-            this.rnd.setStyle(this.el.nativeElement, 'display', this.allowed ? '' : 'none');
+            if (this.allowed) {
+                this.rnd.removeStyle(this.el.nativeElement, 'display');
+            } else {
+                this.rnd.setStyle(this.el.nativeElement, 'display', 'none', RendererStyleFlags2.Important);
+            }
             return;
         }
 
