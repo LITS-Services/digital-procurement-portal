@@ -42,7 +42,17 @@
                 </div>
               </div>
 
-          
+              <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group mb-2">
+                  <label>Integration Code</label>
+                  <select formControlName="integrationCode" class="form-control custom-input">
+                    <option [ngValue]="null" disabled>Select integration code</option>
+                    <option *ngFor="let option of integrationTypeOptions" [ngValue]="option.code">
+                      {{ option.code }} — {{ option.description }}
+                    </option>
+                  </select>
+                </div>
+              </div>
 
               <div class="col-lg-6 col-md-6 col-sm-12">
                 <div class="form-group mb-2">

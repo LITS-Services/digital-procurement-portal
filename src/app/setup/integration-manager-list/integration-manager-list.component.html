@@ -29,6 +29,48 @@
                 <img src="assets/img/svg-icons/delete-icon.svg" class="btn-action-icon" alt="" /><label class="btn-label">Delete</label>
               </button>
             </ng-container>
+
+            <div class="ms-auto d-flex align-items-center">
+              <button type="button" class="btn btn-sm cstm-ui-table-btn" (click)="toggleFilterBar()">
+                <img src="assets/img/svg-icons/filter-icon.svg" class="btn-action-icon" alt="" /><label class="btn-label">Filter</label>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="showFilterBar" class="filter-bar">
+        <div class="d-flex align-items-center justify-content-between flex-wrap pl-3 pr-1 py-2 filter-wrapper">
+          <div class="filter-search">
+            <i class="ft-search search-icon"></i>
+            <input type="text" class="form-control cstm-ui-input" placeholder="Search name, code, integration code or URL..."
+              [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()" />
+          </div>
+
+          <div class="d-flex filter-btns-div">
+            <div class="dropdown filter-dropdown" ngbDropdown
+              [ngbTooltip]="selectedIntegrationCode ? 'Integration Code' : null">
+              <button class="btn btn-sm filter-btn dropdown-toggle" ngbDropdownToggle>
+                <span class="filter-label">Integration Code: {{ selectedIntegrationCodeLabel }}</span>
+                <i class="ft-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu" ngbDropdownMenu>
+                <button type="button" class="dropdown-item" [class.active]="!selectedIntegrationCode"
+                  (click)="filterByIntegrationCode(null)">
+                  <span>All</span>
+                  <i *ngIf="!selectedIntegrationCode" class="ft ft-check chart-check-icon"></i>
+                </button>
+                <button type="button" class="dropdown-item" *ngFor="let option of integrationTypeOptions"
+                  [class.active]="selectedIntegrationCode === option.code"
+                  [title]="option.description || option.code"
+                  (click)="filterByIntegrationCode(option.code)">
+                  <span>{{ option.code }}</span>
+                  <i *ngIf="selectedIntegrationCode === option.code" class="ft ft-check chart-check-icon"></i>
+                </button>
+              </div>
+            </div>
+
+            <button class="btn px-1 btn-sm" type="button" title="Clear filters" (click)="clearFilters()">✕</button>
           </div>
         </div>
       </div>
@@ -62,6 +104,7 @@
 
           <ngx-datatable-column name="Name" prop="name" [minWidth]="180"></ngx-datatable-column>
           <ngx-datatable-column name="Code" prop="code" [minWidth]="120"></ngx-datatable-column>
+          <ngx-datatable-column name="Integration Code" prop="integrationCode" [minWidth]="140"></ngx-datatable-column>
           <ngx-datatable-column name="Endpoint URL" prop="url" [minWidth]="220"></ngx-datatable-column>
           <ngx-datatable-column name="Interval Type" prop="intervalType" [minWidth]="120"></ngx-datatable-column>
           <ngx-datatable-column name="Interval" prop="interval" [minWidth]="100"></ngx-datatable-column>

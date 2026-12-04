@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'environments/environment';
 import { Observable } from 'rxjs';
@@ -131,9 +131,24 @@ export class SystemService {
     });
   }
 
-  getAllIntegrationManagers(currentPage: number, pageSize: number): Observable<any> {
-    return this.http.get<any>(
-      `${this.baseUrl}/integration-manager?currentPage=${currentPage}&pageSize=${pageSize}`
+  getAllIntegrationManagers(currentPage: number, pageSize: number, integrationCode?: string | null, searchTerm?: string | null): Observable<any> {
+    let params = new HttpParams()
+      .set('currentPage', currentPage.toString())
+      .set('pageSize', pageSize.toString());
+
+    if (integrationCode) {
+      params = params.set('integrationCode', integrationCode);
+    }
+    if (searchTerm) {
+      params = params.set('searchTerm', searchTerm);
+    }
+
+    return this.http.get<any>(`${this.baseUrl}/integration-manager`, { params });
+  }
+
+  getIntegrationTypeOptions(): Observable<{ code: string; description: string | null }[]> {
+    return this.http.get<{ code: string; description: string | null }[]>(
+      `${this.baseUrl}/integration-manager/integration-types`
     );
   }
 

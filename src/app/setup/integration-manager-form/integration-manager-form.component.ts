@@ -15,11 +15,14 @@ export class IntegrationManagerFormComponent implements OnInit {
   isEditMode = false;
   loading = false;
   currentId: number | null = null;
+  returnPage: number | null = null;
 
   intervalTypeOptions = [
     { value: 1, label: 'Minute' },
     { value: 2, label: 'Hour' }
   ];
+
+  integrationTypeOptions: { code: string; description: string | null }[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -33,18 +36,35 @@ export class IntegrationManagerFormComponent implements OnInit {
     this.integrationForm = this.fb.group({
       name: ['', Validators.required],
       code: [''],
+      integrationCode: [null, Validators.required],
       url: ['', Validators.required],
       intervalType: [null, Validators.required],
       interval: [null, [Validators.required, Validators.min(1)]],
       isActive: [true]
     });
 
+    this.loadIntegrationTypeOptions();
+
     this.route.queryParams.subscribe(params => {
+      const page = Number(params?.page);
+      this.returnPage = page > 0 ? page : null;
+
       const id = Number(params?.id);
       if (id) {
         this.currentId = id;
         this.isEditMode = true;
         this.loadById(id);
+      }
+    });
+  }
+
+  loadIntegrationTypeOptions(): void {
+    this.systemService.getIntegrationTypeOptions().subscribe({
+      next: (options) => {
+        this.integrationTypeOptions = options || [];
+      },
+      error: () => {
+        this.integrationTypeOptions = [];
       }
     });
   }
@@ -56,6 +76,7 @@ export class IntegrationManagerFormComponent implements OnInit {
         this.integrationForm.patchValue({
           name: res?.name ?? '',
           code: res?.code ?? '',
+          integrationCode: res?.integrationCode ?? null,
           url: res?.url ?? '',
           intervalType: this.normalizeIntervalType(res?.intervalType),
           interval: res?.interval ?? null,
@@ -99,6 +120,7 @@ export class IntegrationManagerFormComponent implements OnInit {
     const payload = {
       name: value.name,
       code: value.code || null,
+      integrationCode: value.integrationCode || null,
       url: value.url,
       intervalType: Number(value.intervalType),
       interval: Number(value.interval),
@@ -112,7 +134,7 @@ export class IntegrationManagerFormComponent implements OnInit {
         next: () => {
           this.loading = false;
           this.toastr.success('Integration updated successfully.');
-          this.router.navigate(['/setup/integration-manager']);
+          this.navigateBackToList();
         },
         error: () => {
           this.loading = false;
@@ -126,7 +148,7 @@ export class IntegrationManagerFormComponent implements OnInit {
       next: () => {
         this.loading = false;
         this.toastr.success('Integration created successfully.');
-        this.router.navigate(['/setup/integration-manager']);
+        this.navigateBackToList();
       },
       error: () => {
         this.loading = false;
@@ -135,7 +157,15 @@ export class IntegrationManagerFormComponent implements OnInit {
     });
   }
 
-  homePage(): void {
+  navigateBackToList(): void {
+    if (this.returnPage) {
+      this.router.navigate(['/setup/integration-manager'], { queryParams: { page: this.returnPage } });
+      return;
+    }
     this.router.navigate(['/setup/integration-manager']);
+  }
+
+  homePage(): void {
+    this.navigateBackToList();
   }
 }
