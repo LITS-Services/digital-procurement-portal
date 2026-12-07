@@ -441,7 +441,7 @@
                         <div class="form-grid w-100 px-1">
                           <div class="form-grid__item">
                             <div class="form-group mb-2">
-                              <label>Category <span class="text-danger">*</span></label>
+                              <label>Category <span class="text-danger" *ngIf="!isSelectingFinalVendor">*</span></label>
                               <select class="form-control custom-input" formControlName="categoryId"
                                 (change)="onCategoryChange()">
                                 <option [ngValue]="null">Select Category</option>

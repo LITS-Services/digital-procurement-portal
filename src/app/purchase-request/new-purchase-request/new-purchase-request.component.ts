@@ -236,6 +236,8 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
           Object.keys(this.itemForm.controls).forEach(key => {
             this.itemForm.get(key)?.disable({ emitEvent: false });
           });
+          this.itemForm.get('categoryId')?.clearValidators();
+          this.itemForm.get('categoryId')?.updateValueAndValidity({ emitEvent: false });
           this.syncFinalVendorControlState();
         }
       }
@@ -911,7 +913,7 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
     const orderQuantity = Number(newItem.orderQuantity);
     const amount = Number(newItem.amount);
 
-    if (!categoryId || Number.isNaN(categoryId) || categoryId <= 0) {
+    if (!this.isSelectingFinalVendor && (!categoryId || Number.isNaN(categoryId) || categoryId <= 0)) {
       this.itemForm.get('categoryId')?.markAsTouched();
       this.toastr.warning('Please select Category before adding item.');
       return;
