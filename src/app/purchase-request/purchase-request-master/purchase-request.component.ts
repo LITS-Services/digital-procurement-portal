@@ -546,12 +546,18 @@ export class PurchaseRequestComponent implements OnInit {
     });
   }
 
+  get canAccessInventoryTransfer(): boolean {
+    return this.permissionService.can(FORM_IDS.INVENTORY_TRANSFER, 'read');
+  }
+
   get canSyncPurchaseRequests(): boolean {
-    return this.permissionService.can(FORM_IDS.PURCHASE_REQUEST_SYNC, 'read');
+    return this.permissionService.isSuperAdmin()
+      || this.permissionService.can(FORM_IDS.PURCHASE_REQUEST_SYNC, 'read')
+      || this.permissionService.can(FORM_IDS.PURCHASE_REQUEST, 'read');
   }
 
   onSyncNow(): void {
-    if (!this.permissionService.can(FORM_IDS.PURCHASE_REQUEST_SYNC, 'read')) {
+    if (!this.canSyncPurchaseRequests) {
       this.toastr.error('You do not have permission to sync Purchase Requests.');
       return;
     }
@@ -562,7 +568,11 @@ export class PurchaseRequestComponent implements OnInit {
     this.purchaseRequestService.syncNow().subscribe({
       next: () => {
         this.syncMessage = 'Synchronization in progress.';
-        this.modalService.open(this.syncModal, { backdrop: 'static', centered: true });
+        const modalRef = this.modalService.open(this.syncModal, { backdrop: 'static', centered: true });
+        modalRef.result.then(
+          () => this.loadPurchaseRequests(),
+          () => {}
+        );
         this.syncLoading = false;
       },
       error: (err) => {

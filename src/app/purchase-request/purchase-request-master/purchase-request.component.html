@@ -51,7 +51,6 @@
               </ng-container>
 
               <button *ngIf="canSyncPurchaseRequests" type="button" class="btn btn-sm cstm-ui-table-btn" [disabled]="syncLoading"
-                appPermission [appPermFormId]="FORM_IDS.PURCHASE_REQUEST_SYNC" [appPermDisable]="'read'" [appPermHide]="true"
                 (click)="onSyncNow()">
                 <img src="assets/img/svg-icons/Sync_icon.svg" class="btn-action-icon" alt="" />
                 <label class="btn-label">Sync Now</label>
@@ -316,27 +315,29 @@
                   </ng-template>
 
                   <!-- Inventory Transfer -->
-                  <button
-                    *ngIf="row.requestStatus === 'Completed'; else inventoryTransferWaitingTemplate"
-                    class="btn popover-btn btn-sm m-1"
-                    ngbTooltip="Create Inventory Transfer"
-                    (click)="openPRInventoryManagement(row)"
-                    appPermission
-                    [appPermFormId]="FORM_IDS.PURCHASE_REQUEST"
-                    [appPermDisable]="'write'">
-                    <span class="popover-icon"><i class="ft-repeat"></i></span>
-                    Inventory Transfer
-                  </button>
-
-                  <ng-template #inventoryTransferWaitingTemplate>
+                  <ng-container *ngIf="canAccessInventoryTransfer">
                     <button
+                      *ngIf="row.requestStatus === 'Completed'; else inventoryTransferWaitingTemplate"
                       class="btn popover-btn btn-sm m-1"
-                      disabled
-                      ngbTooltip="Inventory Transfer can only be created when PR is Completed.">
-                      <span class="popover-icon"><i class="ft-repeat" style="opacity: 0.5;"></i></span>
+                      ngbTooltip="Create Inventory Transfer"
+                      (click)="openPRInventoryManagement(row)"
+                      appPermission
+                      [appPermFormId]="FORM_IDS.PURCHASE_REQUEST"
+                      [appPermDisable]="'write'">
+                      <span class="popover-icon"><i class="ft-repeat"></i></span>
                       Inventory Transfer
                     </button>
-                  </ng-template>
+
+                    <ng-template #inventoryTransferWaitingTemplate>
+                      <button
+                        class="btn popover-btn btn-sm m-1"
+                        disabled
+                        ngbTooltip="Inventory Transfer can only be created when PR is Completed.">
+                        <span class="popover-icon"><i class="ft-repeat" style="opacity: 0.5;"></i></span>
+                        Inventory Transfer
+                      </button>
+                    </ng-template>
+                  </ng-container>
 
                 </div>
               </ng-template>
