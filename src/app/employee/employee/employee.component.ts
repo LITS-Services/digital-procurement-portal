@@ -113,27 +113,14 @@ export class EmployeeComponent implements OnInit {
   }
 
   loadCompanies() {
-    const userId = localStorage.getItem('userId');
-    this.companyService.getProCompanies(this.currentPage, this.pageSize, userId).subscribe({
-      next: (res: any) => {
-        this.companies = res?.result || [];
-        this.totalItems = res.totalItems;
-        this.totalPages = res.totalPages;
+    this.lookupService.getAllProcurementCompanies().subscribe({
+      next: (res: any[]) => {
+        this.companies = res || [];
         this.cdr.detectChanges();
       },
       error: (err) => console.error('Error loading companies:', err)
     });
   }
-
-  // loadCompanies() {
-  //   this.lookupService.getAllProcurementCompanies().subscribe({
-  //     next: (res: any[]) => {
-  //       this.companies = res || [];
-  //       this.cdr.detectChanges();
-  //     },
-  //     error: err => console.error('Error loading companies', err)
-  //   });
-  // }
 
 
 

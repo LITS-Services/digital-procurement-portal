@@ -85,8 +85,9 @@ export class ProcurmentCompaniesComponent implements OnInit {
     this.loading = true;
     this.companyService.getProCompanies(this.currentPage, this.pageSize, userId).subscribe({
       next: (res: any) => {
+        const data = res?.value || res;
         // Use paginated result array
-        const companies = res?.result || [];
+        const companies = data?.result || [];
 
         this.tenderingData = companies.map((c: any) => {
           let logo = c.logo || '';
@@ -100,8 +101,8 @@ export class ProcurmentCompaniesComponent implements OnInit {
             logo: logo,
           };
         });
-        this.totalPages = res.totalPages;
-        this.totalItems = res.totalItems;
+        this.totalPages = data?.totalPages ?? 0;
+        this.totalItems = data?.totalItems ?? 0;
         this.loading = false;
         this.cdr.detectChanges();
       },
@@ -110,6 +111,11 @@ export class ProcurmentCompaniesComponent implements OnInit {
         this.loading = false;
       },
     });
+  }
+
+  onPageChange(event: any) {
+    this.currentPage = (event?.offset ?? 0) + 1;
+    this.loadCompanyData();
   }
 
   homePage() {
