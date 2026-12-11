@@ -15,7 +15,7 @@ export class IntegrationManagerFormComponent implements OnInit {
   isEditMode = false;
   loading = false;
   currentId: number | null = null;
-  returnPage: number | null = null;
+  returnQueryParams: Record<string, any> = {};
 
   intervalTypeOptions = [
     { value: 1, label: 'Minute' },
@@ -46,8 +46,18 @@ export class IntegrationManagerFormComponent implements OnInit {
     this.loadIntegrationTypeOptions();
 
     this.route.queryParams.subscribe(params => {
+      const nextReturnParams: Record<string, any> = {};
       const page = Number(params?.page);
-      this.returnPage = page > 0 ? page : null;
+      if (page > 0) {
+        nextReturnParams['page'] = page;
+      }
+      if (params?.integrationCode) {
+        nextReturnParams['integrationCode'] = params.integrationCode;
+      }
+      if (params?.searchTerm) {
+        nextReturnParams['searchTerm'] = params.searchTerm;
+      }
+      this.returnQueryParams = nextReturnParams;
 
       const id = Number(params?.id);
       if (id) {
@@ -158,8 +168,8 @@ export class IntegrationManagerFormComponent implements OnInit {
   }
 
   navigateBackToList(): void {
-    if (this.returnPage) {
-      this.router.navigate(['/setup/integration-manager'], { queryParams: { page: this.returnPage } });
+    if (Object.keys(this.returnQueryParams).length > 0) {
+      this.router.navigate(['/setup/integration-manager'], { queryParams: this.returnQueryParams });
       return;
     }
     this.router.navigate(['/setup/integration-manager']);

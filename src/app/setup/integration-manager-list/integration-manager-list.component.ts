@@ -64,17 +64,30 @@ export class IntegrationManagerListComponent implements OnInit, OnDestroy {
     this.enableDisableButtons();
     this.loadIntegrationTypeOptions();
 
-    // Restore the page the user was on before opening the edit form.
+    // Restore page and filters the user had active before opening the form.
     this.queryParamsSub = this.route.queryParams.subscribe(params => {
       const page = Number(params?.page);
       const nextPage = page > 0 ? page : 1;
+      const nextIntegrationCode = params?.integrationCode ? String(params.integrationCode) : null;
+      const nextSearchTerm = params?.searchTerm ? String(params.searchTerm) : '';
 
-      if (this.hasLoadedInitialParams && nextPage === this.currentPage) {
+      if (
+        this.hasLoadedInitialParams &&
+        nextPage === this.currentPage &&
+        nextIntegrationCode === this.selectedIntegrationCode &&
+        nextSearchTerm === (this.searchTerm?.trim() || '')
+      ) {
         return;
       }
 
       this.hasLoadedInitialParams = true;
       this.currentPage = nextPage;
+      this.selectedIntegrationCode = nextIntegrationCode;
+      this.selectedIntegrationCodeLabel = nextIntegrationCode || 'All';
+      this.searchTerm = nextSearchTerm;
+      if (nextIntegrationCode || nextSearchTerm) {
+        this.showFilterBar = true;
+      }
       this.loadIntegrations();
     });
   }
@@ -109,7 +122,7 @@ export class IntegrationManagerListComponent implements OnInit, OnDestroy {
     }
     this.searchTimer = setTimeout(() => {
       this.currentPage = 1;
-      this.syncPageQueryParam(1);
+      this.syncQueryParams();
       this.loadIntegrations();
     }, 400);
   }
@@ -118,7 +131,7 @@ export class IntegrationManagerListComponent implements OnInit, OnDestroy {
     this.selectedIntegrationCode = code;
     this.selectedIntegrationCodeLabel = code || 'All';
     this.currentPage = 1;
-    this.syncPageQueryParam(1);
+    this.syncQueryParams();
     this.loadIntegrations();
   }
 
@@ -131,7 +144,7 @@ export class IntegrationManagerListComponent implements OnInit, OnDestroy {
     this.selectedIntegrationCodeLabel = 'All';
     this.currentPage = 1;
     this.showFilterBar = false;
-    this.syncPageQueryParam(1);
+    this.syncQueryParams();
     this.loadIntegrations();
   }
 
@@ -158,8 +171,7 @@ export class IntegrationManagerListComponent implements OnInit, OnDestroy {
     ).subscribe({
       next: (res) => {
         this.rows = res?.result || res?.items || [];
-        this.totalItems = res?.totalItems || this.rows.length;
-        this.loading = false;
+        this.totalItems = res?.totalItems ?? this.rows.length;
         this.chkBoxSelected = [];
         this.integrationId = null;
         this.enableDisableButtons();
@@ -169,6 +181,8 @@ export class IntegrationManagerListComponent implements OnInit, OnDestroy {
           this.datatable.recalculate();
           this.cdr.detectChanges();
         }
+        this.loading = false;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.loading = false;
@@ -202,7 +216,10 @@ export class IntegrationManagerListComponent implements OnInit, OnDestroy {
     }
 
     this.router.navigate(['/setup/integration-manager/form'], {
-      queryParams: { id: this.integrationId, page: this.currentPage }
+      queryParams: {
+        id: this.integrationId,
+        ...this.buildListQueryParams()
+      }
     });
   }
 
@@ -260,22 +277,44 @@ export class IntegrationManagerListComponent implements OnInit, OnDestroy {
     this.isAllSelected = this.rows.length > 0 && selectedCount === this.rows.length;
   }
 
-  private syncPageQueryParam(page: number): void {
+  private buildListQueryParams(): Record<string, any> {
+    const queryParams: Record<string, any> = {};
+    if (this.currentPage > 1) {
+      queryParams['page'] = this.currentPage;
+    }
+    if (this.selectedIntegrationCode) {
+      queryParams['integrationCode'] = this.selectedIntegrationCode;
+    }
+    const trimmedSearch = this.searchTerm?.trim();
+    if (trimmedSearch) {
+      queryParams['searchTerm'] = trimmedSearch;
+    }
+    return queryParams;
+  }
+
+  private syncQueryParams(): void {
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { page: page > 1 ? page : null },
+      queryParams: {
+        page: this.currentPage > 1 ? this.currentPage : null,
+        integrationCode: this.selectedIntegrationCode || null,
+        searchTerm: this.searchTerm?.trim() || null
+      },
       queryParamsHandling: 'merge',
       replaceUrl: true
     });
   }
 
   onPageChange(event: any): void {
+    if (this.loading || this.totalItems === 0) {
+      return;
+    }
     const nextPage = (event?.offset ?? 0) + 1;
     if (nextPage === this.currentPage) {
       return;
     }
     this.currentPage = nextPage;
-    this.syncPageQueryParam(this.currentPage);
+    this.syncQueryParams();
     this.loadIntegrations();
   }
 
