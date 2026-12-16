@@ -1,4 +1,4 @@
-import { Component, OnInit, Injectable, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, Injectable, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { NgbDateStruct, NgbDatepickerI18n, NgbCalendar} from '@ng-bootstrap/ng-bootstrap';
 
 const now = new Date();
@@ -27,6 +27,7 @@ const after = (one: NgbDateStruct, two: NgbDateStruct) =>
   templateUrl: './datepicker.component.html',
   styleUrls: ['../../../../assets/sass/libs/datepicker.scss'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DatepickerComponent implements OnInit {

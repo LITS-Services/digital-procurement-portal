@@ -1,6 +1,7 @@
 import {
   Component, OnInit, ViewChild, OnDestroy,
-  ElementRef, AfterViewInit, ChangeDetectorRef, HostListener, NgZone
+  ElementRef, AfterViewInit, ChangeDetectorRef, HostListener, NgZone,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { ROUTES } from './vertical-menu-routes.config';
 import { HROUTES } from '../horizontal-menu/navigation-routes.config';
@@ -20,6 +21,7 @@ import { MatMenuTrigger } from "@angular/material/menu";
   selector: "app-sidebar",
   templateUrl: "./vertical-menu.component.html",
   animations: customAnimations,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class VerticalMenuComponent implements OnInit, AfterViewInit, OnDestroy {

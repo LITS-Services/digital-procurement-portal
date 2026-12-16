@@ -73,7 +73,7 @@
 
                         <div class="col-lg-4 col-md-6 mb-3">
                             <label>PO Number</label>
-                            <input class="form-control custom-input" [value]="poDetails?.purchaseOrderNo" disabled>
+                            <input class="form-control custom-input" [value]="$safeNavigationMigration(poDetails?.purchaseOrderNo)" disabled>
                         </div>
 
                         <div class="col-lg-4 col-md-6 mb-3">
@@ -93,18 +93,18 @@
 
                         <div class="col-lg-4 col-md-6 mb-3">
                             <label>Vendor</label>
-                            <input class="form-control custom-input" [value]="poDetails?.vendorCompanyName" disabled>
+                            <input class="form-control custom-input" [value]="$safeNavigationMigration(poDetails?.vendorCompanyName)" disabled>
                         </div>
 
                         <div class="col-lg-4 col-md-6 mb-3">
                             <label>Status</label>
-                            <input class="form-control custom-input" [value]="poDetails?.requestStatus" disabled>
+                            <input class="form-control custom-input" [value]="$safeNavigationMigration(poDetails?.requestStatus)" disabled>
                         </div>
 
                         <div class="col-lg-4 col-md-6 mb-3">
                             <label>Created Date</label>
                             <input class="form-control custom-input"
-                                [value]="poDetails?.createdDate | date:'yyyy-MM-dd'" disabled>
+                                [value]="$safeNavigationMigration(poDetails?.createdDate) | date:'yyyy-MM-dd'" disabled>
                         </div>
 
                     </div>
@@ -150,7 +150,7 @@
 
 
             <div class="d-flex justify-content-end fw-bold mt-3">
-                <h5>Total: {{ poDetails?.totalAmount | number:'1.2-2' }}</h5>
+                <h5>Total: {{ $safeNavigationMigration(poDetails?.totalAmount) | number:'1.2-2' }}</h5>
             </div>
         </div>
         <div *ngIf="selectedTab === 'shipment-details'">

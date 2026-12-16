@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import * as swalFunctions from '../../../shared/data/sweet-alerts';
 
 
@@ -6,6 +6,7 @@ import * as swalFunctions from '../../../shared/data/sweet-alerts';
     selector: 'app-sweet-alerts',
     templateUrl: './sweet-alerts.component.html',
     styleUrls: ['./sweet-alerts.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

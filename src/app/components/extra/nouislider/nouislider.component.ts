@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder } from "@angular/forms";
 import { NouiFormatter } from "ng2-nouislider";
 
@@ -38,6 +38,7 @@ export class TimeFormatter implements NouiFormatter {
     selector: 'app-nouislider',
     templateUrl: './nouislider.component.html',
     styleUrls: ['./nouislider.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

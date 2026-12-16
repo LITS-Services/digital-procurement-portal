@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TimelineElement } from './component/timeline-element';
 
 @Component({
     selector: 'app-horizontal-timeline-page',
     templateUrl: './horizontal-timeline-page.component.html',
     styleUrls: ['./horizontal-timeline-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

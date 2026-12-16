@@ -1,9 +1,10 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-rfq-comments',
   templateUrl: './rfq-comments.component.html',
   styleUrls: ['./rfq-comments.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RfqCommentsComponent implements OnInit {

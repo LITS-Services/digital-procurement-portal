@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, HostListener, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CompanyService } from 'app/shared/services/Company.services';
@@ -12,6 +12,7 @@ import { ColumnMode, DatatableComponent, SelectionType } from '@swimlane/ngx-dat
   selector: 'app-new-vendor-onboarding',
   templateUrl: './new-vendor-onboarding.component.html',
   styleUrls: ['./new-vendor-onboarding.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class NewVendorOnboardingComponent implements OnInit {

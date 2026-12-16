@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { CompanyService } from 'app/shared/services/Company.services';
 import { ColumnMode, DatatableComponent, SelectionType } from '@swimlane/ngx-datatable';
@@ -12,6 +12,7 @@ import { FORM_IDS } from 'app/shared/permissions/form-ids';
   selector: 'app-procurment-companies',
   templateUrl: './procurment-companies.component.html',
   styleUrls: ['./procurment-companies.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ProcurmentCompaniesComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators, NgForm } from '@angular/forms';
 
 export class User {
@@ -11,6 +11,7 @@ export class User {
   selector: 'app-validation-forms',
   templateUrl: './validation-forms.component.html',
   styleUrls: ['./validation-forms.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 

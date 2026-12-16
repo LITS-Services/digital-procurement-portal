@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, HostListener, AfterViewInit, Renderer2, OnDestroy, ChangeDetectorRef, Inject } from '@angular/core';
+import { Component, OnInit, ElementRef, HostListener, AfterViewInit, Renderer2, OnDestroy, ChangeDetectorRef, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { InboxService } from './inbox.service';
 import { Mail, Message } from './inbox.model';
@@ -11,6 +11,7 @@ import { DOCUMENT } from '@angular/common';
   templateUrl: './inbox.component.html',
   styleUrls: ['./inbox.component.scss'],
   providers: [InboxService],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class InboxComponent implements OnInit, AfterViewInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import {
   ApexAxisChartSeries,
@@ -51,6 +51,7 @@ var themeColors = [$primary, $warning, $success, $danger, $info];
   selector: 'app-apex',
   templateUrl: './apex.component.html',
   styleUrls: ['./apex.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ApexComponent implements OnInit {

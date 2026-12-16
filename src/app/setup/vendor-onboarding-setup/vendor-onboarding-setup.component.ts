@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ColumnMode, DatatableComponent, SelectionType } from '@swimlane/ngx-datatable';
@@ -15,6 +15,7 @@ import { PermissionService } from 'app/shared/permissions/permission.service';
   selector: 'app-vendor-onboarding-setup',
   templateUrl: './vendor-onboarding-setup.component.html',
   styleUrls: ['./vendor-onboarding-setup.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class VendorOnboardingSetupComponent implements OnInit {

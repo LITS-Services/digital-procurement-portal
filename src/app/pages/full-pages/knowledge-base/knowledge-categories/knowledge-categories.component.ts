@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { KBCategory } from '../knowledge-base.model';
 import { KnowledgeBaseService } from '../knowledge-base.service';
@@ -7,6 +7,7 @@ import { KnowledgeBaseService } from '../knowledge-base.service';
   selector: 'app-knowledge-categories',
   templateUrl: './knowledge-categories.component.html',
   styleUrls: ['./knowledge-categories.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class KnowledgeCategoriesComponent  {

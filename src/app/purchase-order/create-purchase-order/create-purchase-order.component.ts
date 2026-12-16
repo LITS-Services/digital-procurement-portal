@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { RowHeightCache } from '@swimlane/ngx-datatable';
 import { PurchaseOrderService } from 'app/shared/services/purchase-order.service';
@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
   selector: 'app-create-purchase-order',
   templateUrl: './create-purchase-order.component.html',
   styleUrls: ['./create-purchase-order.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class CreatePurchaseOrderComponent implements OnInit {

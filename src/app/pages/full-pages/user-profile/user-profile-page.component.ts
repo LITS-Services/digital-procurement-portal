@@ -6,7 +6,8 @@ import {
   Inject,
   Renderer2,
   ChangeDetectorRef,
-  AfterViewInit
+  AfterViewInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { DOCUMENT } from '@angular/common';
@@ -26,6 +27,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
   selector: 'app-user-profile-page',
   templateUrl: './user-profile-page.component.html',
   styleUrls: ['./user-profile-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class UserProfilePageComponent implements OnInit, AfterViewInit, OnDestroy {

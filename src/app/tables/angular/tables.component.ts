@@ -1,4 +1,4 @@
-import {Component, QueryList, ViewChildren} from '@angular/core';
+import {Component, QueryList, ViewChildren, ChangeDetectionStrategy} from '@angular/core';
 import {DecimalPipe} from '@angular/common';
 
 import {Observable} from 'rxjs';
@@ -12,6 +12,7 @@ import {NgbdSortableHeader, SortEvent} from './sortable.directive';
   templateUrl: './tables.component.html',
   styleUrls: ['./tables.component.scss'],
   providers: [CountryService, DecimalPipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TablesComponent {

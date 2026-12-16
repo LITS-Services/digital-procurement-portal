@@ -8,7 +8,7 @@ import { NouisliderModule } from 'ng2-nouislider';
 import { FileUploadModule } from 'ng2-file-upload';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { DragulaModule } from 'ng2-dragula';
-import { ImageCropperModule } from 'ngx-image-cropper';
+import { ImageCropperComponent } from 'ngx-image-cropper';
 import { SwiperModule } from 'ngx-swiper-wrapper';
 import { MatchHeightModule } from "../shared/directives/match-height.directive";
 
@@ -51,7 +51,7 @@ import { SwiperComponent } from './extra/swiper/swiper.component';
         NgbModule,
         // DragulaModule.forRoot(), // Incompatible with Angular 21
         MatchHeightModule,
-        ImageCropperModule,
+        ImageCropperComponent,
         HttpClientModule,
         // SwiperModule // Incompatible with Angular 21
     ],

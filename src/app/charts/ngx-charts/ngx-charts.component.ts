@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { barChartSingle, barChartmulti, pieChartSingle, pieChartmulti, lineChartSingle, lineChartMulti, areaChartSingle, areaChartMulti } from '../../shared/data/ngxChart';
 import * as chartsData from '../../shared/configs/ngx-charts.config';
 
@@ -6,6 +6,7 @@ import * as chartsData from '../../shared/configs/ngx-charts.config';
     selector: 'app-ngx',
     templateUrl: './ngx-charts.component.html',
     styleUrls: ['./ngx-charts.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

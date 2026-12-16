@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import {  ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatatableComponent } from '@swimlane/ngx-datatable';
@@ -12,6 +12,7 @@ import { FileValidationService } from 'app/shared/auth/file-validation.service';
   selector: 'app-rfq-attachment',
   templateUrl: './rfq-attachment.component.html',
   styleUrls: ['./rfq-attachment.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 

@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import {
@@ -49,6 +49,7 @@ export type ChartOptions = {
   selector: 'app-spend-analysis',
   templateUrl: './spend-analysis.component.html',
   styleUrls: ['./spend-analysis.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SpendAnalysisComponent implements OnInit {

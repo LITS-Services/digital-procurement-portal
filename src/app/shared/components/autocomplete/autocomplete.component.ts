@@ -1,4 +1,4 @@
-import { Component, ContentChild, ContentChildren, QueryList, TemplateRef, ViewChild } from '@angular/core';
+import { Component, ContentChild, ContentChildren, QueryList, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { AutocompleteContentDirective } from './autocomplete-content.directive';
 import { OptionComponent } from './option/option.component';
 import { switchMap } from 'rxjs/operators';
@@ -15,6 +15,7 @@ import { merge } from 'rxjs';
   `,
   exportAs: 'appAutocomplete',
   styleUrls: ['./autocomplete.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AutocompleteComponent {

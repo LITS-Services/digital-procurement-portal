@@ -419,7 +419,7 @@
                   <div class="form-group mb-2">
                     <label>Item</label>
                     <select class="form-control custom-input" formControlName="itemId"
-                      (change)="onItemSelected(itemForm.get('itemId')?.value)">
+                      (change)="onItemSelected($safeNavigationMigration(itemForm.get('itemId')?.value))">
                       <option [ngValue]="0" disabled>Select Item</option>
                       <option *ngFor="let item of itemList" [ngValue]="item.id">
                         {{ item.description }}
@@ -655,7 +655,7 @@
         </div>
       </div>
     </div>
-    <app-rfq-approval-history-modal [data]="{ rfqNo: newRfqForm.get('rfqNo')?.value}"></app-rfq-approval-history-modal>
+    <app-rfq-approval-history-modal [data]="{ rfqNo: $safeNavigationMigration(newRfqForm.get('rfqNo')?.value)}"></app-rfq-approval-history-modal>
   </div>
 
   <div class="tab-pane mt-1" role="tabpanel" *ngIf="selectedTab === 'bids-detail'">
@@ -718,7 +718,7 @@
     <!-- Default sub-tab -->
     <app-rfq-quotationbox
       *ngSwitchCase="'quotation-box'"
-      [data]="{ quotationId: currentQuotationId, rfqNo: newRfqForm.get('rfqNo')?.value }"
+      [data]="{ quotationId: currentQuotationId, rfqNo: $safeNavigationMigration(newRfqForm.get('rfqNo')?.value) }"
       [viewMode]="viewMode"
       [isStatusInProgress]="isStatusInProgress"
       [isStatusCompleted]="isStatusCompleted"

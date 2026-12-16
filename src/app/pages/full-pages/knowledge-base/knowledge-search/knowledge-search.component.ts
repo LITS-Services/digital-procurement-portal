@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { KnowledgeBase } from '../knowledge-base.model';
 import { KnowledgeBaseService } from '../knowledge-base.service';
@@ -7,6 +7,7 @@ import { KnowledgeBaseService } from '../knowledge-base.service';
   selector: 'app-knowledge-search',
   templateUrl: './knowledge-search.component.html',
   styleUrls: ['./knowledge-search.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class KnowledgeSearchComponent {

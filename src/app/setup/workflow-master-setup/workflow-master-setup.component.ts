@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ColumnMode, DatatableComponent, SelectionType } from '@swimlane/ngx-datatable';
@@ -15,6 +15,7 @@ import { ToastrService } from 'ngx-toastr';
   selector: 'app-workflow-master-setup',
   templateUrl: './workflow-master-setup.component.html',
   styleUrls: ['./workflow-master-setup.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class WorkflowMasterSetupComponent implements OnInit {

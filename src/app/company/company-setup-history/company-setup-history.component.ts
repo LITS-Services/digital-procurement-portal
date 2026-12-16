@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CompanyService } from 'app/shared/services/Company.services';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -7,6 +7,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
   selector: 'app-company-setup-history',
   templateUrl: './company-setup-history.component.html',
   styleUrls: ['./company-setup-history.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class CompanySetupHistoryComponent implements OnInit {

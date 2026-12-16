@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { DatatableData } from './data/datatables.data';
 import {
   ColumnMode,
@@ -13,6 +13,7 @@ import { map } from 'rxjs/operators';
   templateUrl: './data-tables.component.html',
   styleUrls: ['./data-tables.component.scss', '../../assets/sass/libs/datatables.scss'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DataTablesComponent implements OnInit {

@@ -84,11 +84,11 @@
 
                         <div class="result-main">
                           <div class="result-badge">
-                            {{ getBadgeLabel(r?.message) }}
+                            {{ getBadgeLabel($safeNavigationMigration(r?.message)) }}
                           </div>
 
                           <div class="result-text">
-                            <div class="title text-ellipsis" [innerHTML]="highlightText(r?.message, searchCtrl.value || '')">
+                            <div class="title text-ellipsis" [innerHTML]="highlightText($safeNavigationMigration(r?.message), searchCtrl.value || '')">
                             </div>
                             <div class="subtitle text-ellipsis">
                               Click to open details

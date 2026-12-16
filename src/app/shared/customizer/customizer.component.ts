@@ -6,7 +6,8 @@ import {
   OnDestroy,
   ViewChild,
   ElementRef,
-  Renderer2
+  Renderer2,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { ConfigService } from "../services/config.service";
 import { Subscription } from "rxjs";
@@ -16,6 +17,7 @@ import { CustomizerService } from '../services/customizer.service';
   selector: "app-customizer",
   templateUrl: "./customizer.component.html",
   styleUrls: ["./customizer.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class CustomizerComponent implements OnInit, OnDestroy {

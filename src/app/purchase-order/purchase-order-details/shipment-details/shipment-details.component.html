@@ -9,7 +9,7 @@
                 <div class="row">
                     <div class="col-lg-4 col-md-6 mb-3">
                         <label>Shipment No</label>
-                        <input class="form-control custom-input" [value]="shipmentDetails?.shipmentDetailNo" disabled>
+                        <input class="form-control custom-input" [value]="$safeNavigationMigration(shipmentDetails?.shipmentDetailNo)" disabled>
                     </div>
 
                     <div class="col-lg-4 col-md-6 mb-3">
@@ -26,7 +26,7 @@
                     <div class="col-lg-4 col-md-6 mb-3">
                         <label>Shipment Date</label>
                         <input class="form-control custom-input"
-                            [value]="shipmentDetails?.shipmentDate | date:'yyyy-MM-dd'" disabled>
+                            [value]="$safeNavigationMigration(shipmentDetails?.shipmentDate) | date:'yyyy-MM-dd'" disabled>
                     </div>
 
                     <!-- <div class="col-lg-4 col-md-6 mb-3">

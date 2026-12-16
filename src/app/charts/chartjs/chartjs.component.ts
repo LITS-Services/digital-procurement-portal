@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import * as chartsData from '../../shared/data/chartjs';
 
 @Component({
   selector: 'app-chartjs',
   templateUrl: './chartjs.component.html',
   styleUrls: ['./chartjs.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 

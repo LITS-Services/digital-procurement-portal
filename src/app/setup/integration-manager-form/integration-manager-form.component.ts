@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SystemService } from 'app/shared/services/system.service';
@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
   selector: 'app-integration-manager-form',
   templateUrl: './integration-manager-form.component.html',
   styleUrls: ['./integration-manager-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class IntegrationManagerFormComponent implements OnInit {

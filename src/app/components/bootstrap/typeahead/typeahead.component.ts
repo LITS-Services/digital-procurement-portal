@@ -1,4 +1,4 @@
-import { Component, Injectable } from '@angular/core';
+import { Component, Injectable, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { catchError, debounceTime, distinctUntilChanged, map, tap, switchMap, mergeWith } from 'rxjs'
@@ -98,6 +98,7 @@ export class WikipediaService {
   templateUrl: './typeahead.component.html',
   styleUrls: ['./typeahead.component.scss'],
   providers: [WikipediaService],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TypeaheadComponent {

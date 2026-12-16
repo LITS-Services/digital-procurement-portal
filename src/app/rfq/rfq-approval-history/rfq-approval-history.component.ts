@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { RfqService } from '../rfq.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 
@@ -6,6 +6,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
   selector: 'app-rfq-approval-history-modal',
   templateUrl: './rfq-approval-history.component.html',
   styleUrls: ['./rfq-approval-history.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RfqApprovalHistoryComponent implements OnInit {

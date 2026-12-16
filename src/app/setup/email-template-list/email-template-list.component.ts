@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
 import { ToastrService } from 'ngx-toastr';
@@ -12,6 +12,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
   selector: 'app-email-template-list',
   templateUrl: './email-template-list.component.html',
   styleUrls: ['./email-template-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class EmailTemplateListComponent implements OnInit {

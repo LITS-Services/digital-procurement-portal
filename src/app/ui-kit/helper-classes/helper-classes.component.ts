@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { HighlightService } from 'app/shared/services/highlight.service';
 
 @Component({
     selector: 'helper-classes',
     templateUrl: './helper-classes.component.html',
     styleUrls: ['./helper-classes.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

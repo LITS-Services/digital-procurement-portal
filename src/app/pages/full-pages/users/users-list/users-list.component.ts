@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewEncapsulation } from "@angular/core";
+import { Component, OnInit, ViewChild, ViewEncapsulation, ChangeDetectionStrategy } from "@angular/core";
 import { DatatableComponent, ColumnMode } from "@swimlane/ngx-datatable";
 import { usersListData } from "./data/users-list.data";
 
@@ -10,6 +10,7 @@ import { usersListData } from "./data/users-list.data";
     "../../../../../assets/sass/libs/datatables.scss",
   ],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class UsersListComponent implements OnInit {

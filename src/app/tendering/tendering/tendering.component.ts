@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
@@ -7,6 +7,7 @@ import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
   selector: 'app-tendering',
   templateUrl: './tendering.component.html',
   styleUrls: ['./tendering.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TenderingComponent implements OnInit {

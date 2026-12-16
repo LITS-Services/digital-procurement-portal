@@ -1,10 +1,11 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm } from "@angular/forms";
 
 @Component({
     selector: 'app-lock-screen-page',
     templateUrl: './lock-screen-page.component.html',
     styleUrls: ['./lock-screen-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

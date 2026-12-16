@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { PurchaseRequestService } from 'app/shared/services/purchase-request-services/purchase-request.service';
 
@@ -6,6 +6,7 @@ import { PurchaseRequestService } from 'app/shared/services/purchase-request-ser
   selector: 'app-pr-approval-history',
   templateUrl: './pr-approval-history.component.html',
   styleUrls: ['./pr-approval-history.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class PrApprovalHistoryComponent implements OnInit {

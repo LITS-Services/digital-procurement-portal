@@ -1,10 +1,11 @@
-import { Component, AfterViewChecked } from '@angular/core';
+import { Component, AfterViewChecked, ChangeDetectionStrategy } from '@angular/core';
 import { HighlightService } from 'app/shared/services/highlight.service';
 
 @Component({
     selector: 'app-text-utilities',
     templateUrl: './text-utilities.component.html',
     styleUrls: ['./text-utilities.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

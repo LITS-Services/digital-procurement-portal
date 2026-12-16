@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, NgForm, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from "@angular/router";
 import { ToastrService } from 'ngx-toastr';
@@ -12,6 +12,7 @@ import { NgOtpInputComponent, NgOtpInputConfig } from 'ng-otp-input';
     selector: 'app-forgot-password-page',
     templateUrl: './forgot-password-page.component.html',
     styleUrls: ['./forgot-password-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

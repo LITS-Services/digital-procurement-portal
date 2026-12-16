@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit, SimpleChanges, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ColumnMode, DatatableComponent, SelectionType } from '@swimlane/ngx-datatable';
 import { RfqService } from '../rfq.service';
@@ -10,6 +10,7 @@ import { SystemService } from 'app/shared/services/system.service';
   selector: 'app-vendor-comparision',
   templateUrl: './vendor-comparision.component.html',
   styleUrls: ['./vendor-comparision.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class VendorComparisionComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -12,6 +12,7 @@ import { finalize } from 'rxjs/operators';
   selector: 'app-vendor-onboarding-receivers',
   templateUrl: './vendor-onboarding-receivers.component.html',
   styleUrls: ['./vendor-onboarding-receivers.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class VendorOnboardingReceiversComponent implements OnInit {

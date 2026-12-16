@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import * as Chartist from 'chartist';
 import { ChartType, ChartEvent } from "ng-chartist";
 
@@ -19,6 +19,7 @@ export interface Chart {
     selector: 'app-chartist',
     templateUrl: './chartist.component.html',
     styleUrls: ['./chartist.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

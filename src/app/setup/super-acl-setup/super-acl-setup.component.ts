@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { DatatableComponent } from '@swimlane/ngx-datatable';
 import { PermissionService } from 'app/shared/permissions/permission.service';
@@ -11,6 +11,7 @@ import { finalize } from 'rxjs/operators';
   selector: 'app-super-acl-setup',
   templateUrl: './super-acl-setup.component.html',
   styleUrls: ['./super-acl-setup.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SuperAclSetupComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { RfqService } from '../rfq.service';
 import { ToastrService } from 'ngx-toastr';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -9,6 +9,7 @@ import { catchError, finalize, forkJoin, of } from 'rxjs';
   selector: 'app-rfq-final-vendors',
   templateUrl: './rfq-final-vendors.component.html',
   styleUrls: ['./rfq-final-vendors.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RfqFinalVendorsComponent implements OnChanges {

@@ -1,5 +1,5 @@
 import { HttpClient } from "@angular/common/http";
-import { ChangeDetectorRef, Component, Input, OnInit, SimpleChanges } from "@angular/core";
+import { ChangeDetectorRef, Component, Input, OnInit, SimpleChanges, ChangeDetectionStrategy } from "@angular/core";
 import { FormBuilder, Validators } from "@angular/forms";
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 import { RfqService } from "app/rfq/rfq.service";
@@ -15,6 +15,7 @@ enum CreatedByType {
   selector: "app-selected-vendors-modal",
   templateUrl: "./selected-vendors-modal.component.html",
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ["./selected-vendors-modal.component.scss"],
 })
 export class SelectedVendorsModalComponent implements OnInit {

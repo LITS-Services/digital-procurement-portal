@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, HostListener, NgZone, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, NgZone, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import * as XLSX from 'xlsx';
 import { Company, CompaniesRow, AddressDetail, AddressRow, ContactDetail, ContactRow, BankDetail, BankRow, DemographicDetail, AttachmentDetail, DemographicsRow, UsersDetail, UserRow } from './bulk-companies.model';
 import { ToastrService } from 'ngx-toastr';
@@ -10,6 +10,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
   selector: 'app-bulk-vendor-onboarding',
   templateUrl: './bulk-vendor-onboarding.component.html',
   styleUrls: ['./bulk-vendor-onboarding.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class BulkVendorOnboardingComponent implements OnInit {

@@ -125,11 +125,11 @@
                 <button
                   class="btn btn-sm filter-btn pr-select dropdown-toggle d-flex align-items-center justify-content-between w-100 pr-cell-dropdown"
                   ngbDropdownToggle
-                  [ngbTooltip]="getCompanyName(itemForms.at(i).get('procurementCompanyId')?.value) || 'From Company'"
+                  [ngbTooltip]="getCompanyName($safeNavigationMigration(itemForms.at(i).get('procurementCompanyId')?.value)) || 'From Company'"
                   container="body">
 
                   <span class="filter-label ellipsis-label">
-                    {{ getCompanyName(itemForms.at(i).get('procurementCompanyId')?.value) || 'From Company' }}
+                    {{ getCompanyName($safeNavigationMigration(itemForms.at(i).get('procurementCompanyId')?.value)) || 'From Company' }}
                   </span>
                         <i class="ft-chevron-down ml-1"></i>
                 </button>

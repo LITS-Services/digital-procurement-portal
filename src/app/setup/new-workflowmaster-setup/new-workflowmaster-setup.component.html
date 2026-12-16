@@ -63,7 +63,7 @@
                     [bindLabel]="isVendorOnboarding ? 'name' : 'userName'" bindValue="id"
                     [multiple]="!isVendorOnboarding" [closeOnSelect]="isVendorOnboarding" [searchable]="false"
                     placeholder="{{ isVendorOnboarding ? 'Select Entity' : 'Select Users' }}"
-                    formControlName="usersList" (change)="isVendorOnboarding ? onEntitySelected($event?.id) : null"
+                    formControlName="usersList" (change)="isVendorOnboarding ? onEntitySelected($safeNavigationMigration($event?.id)) : null"
                     (open)="onUserDropdownOpen(wfUserSelect)">
                     <ng-template ng-header-tmp>
                       <div class="dropdown-search-wrapper">

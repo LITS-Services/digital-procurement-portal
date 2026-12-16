@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { PurchaseOrderService } from 'app/shared/services/purchase-order.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -17,6 +17,7 @@ export interface AvgVendorRatingVM {
   selector: 'app-vendor-rating',
   templateUrl: './vendor-rating.html',
   styleUrl: './vendor-rating.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 

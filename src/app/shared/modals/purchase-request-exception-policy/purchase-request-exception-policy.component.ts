@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ColumnMode, DatatableComponent } from '@swimlane/ngx-datatable';
@@ -8,6 +8,7 @@ import { ColumnMode, DatatableComponent } from '@swimlane/ngx-datatable';
   selector: 'app-purchase-request-exception-policy',
   templateUrl: './purchase-request-exception-policy.component.html',
   styleUrls: ['./purchase-request-exception-policy.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class PurchaseRequestExceptionPolicyComponent implements OnInit {

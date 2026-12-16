@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, forwardRef, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, forwardRef, Input, ChangeDetectionStrategy } from '@angular/core';
 import {
   getSeconds,
   getMinutes,
@@ -59,6 +59,7 @@ export const DATE_TIME_PICKER_CONTROL_VALUE_ACCESSOR: any = {
     }
   `
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [DATE_TIME_PICKER_CONTROL_VALUE_ACCESSOR]
 })
 export class DateTimePickerComponent implements ControlValueAccessor {

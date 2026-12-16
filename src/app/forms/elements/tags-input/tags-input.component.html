@@ -50,7 +50,7 @@
                 <fieldset>
                   <label>Transform tag</label>
                   <div class="form-group">
-                    <tag-input [ngModel]="['@item']" [onAdding]="transform">
+                    <tag-input [ngModel]="['@item']">
                     </tag-input>
                     <p class="text-muted small my-1">An input which will transform the value of all added tags
                       prepending <code>'@'</code> to the tag using <code>[onAdding]="transform"</code> </p>
@@ -59,7 +59,7 @@
                 <fieldset>
                   <label>Tags accepting only items from an autocomplete</label>
                   <div class="form-group">
-                    <tag-input [ngModel]="['@item']" [onlyFromAutocomplete]="true">
+                    <tag-input [ngModel]="['@item']">
                       <tag-input-dropdown [showDropdownIfEmpty]="true" [focusFirstElement]="true" [displayBy]="'value'"
                         [identifyBy]="'id'" [autocompleteItems]="autocompleteItemsAsObjects">
                         <ng-template let-item="item" let-index="index">
@@ -78,7 +78,7 @@
                 <fieldset>
                   <label>Autocomplete items using onAdding</label>
                   <div class="form-group">
-                    <tag-input [(ngModel)]="items4" [onlyFromAutocomplete]="true" [onAdding]="asyncOnAdding">
+                    <tag-input [(ngModel)]="items4">
                       <tag-input-dropdown [autocompleteItems]="autocompleteItemsAsObjects" [displayBy]="'value'"
                         [identifyBy]="'id'">
                       </tag-input-dropdown>
@@ -129,8 +129,7 @@
                 <fieldset>
                   <label>Confirm adding and removing tags with Observables</label>
                   <div class="form-group">
-                    <tag-input [ngModel]="['item1']" [dragZone]="'zone1'" [modelAsStrings]="true"
-                      [onRemoving]="onRemoving" [onAdding]="onAdding">
+                    <tag-input [ngModel]="['item1']" [dragZone]="'zone1'" [modelAsStrings]="true">
                     </tag-input>
                     <p class="text-muted small my-1">You can implement this special feature with
                       <code>[onRemoving]</code> and <code>[onAdding]</code> </p>

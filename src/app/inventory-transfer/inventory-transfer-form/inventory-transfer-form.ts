@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -14,6 +14,7 @@ import { PurchaseRequestAttachmentModalComponent } from 'app/shared/modals/purch
   selector: 'app-inventory-transfer-form',
   templateUrl: './inventory-transfer-form.html',
   styleUrl: './inventory-transfer-form.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class InventoryTransferForm {

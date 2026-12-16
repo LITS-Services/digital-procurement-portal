@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { City, Country, State } from 'country-state-city';
 
 @Component({
   selector: 'app-vendor-registration-form',
   templateUrl: './vendor-registration-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./vendor-registration-form.component.scss']
 })
 export class VendorRegistrationFormComponent implements OnInit {

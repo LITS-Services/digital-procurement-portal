@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { FORM_IDS } from 'app/shared/permissions/form-ids';
 import { HttpClient } from '@angular/common/http';
@@ -10,6 +10,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
   selector: 'app-turnstile-setup',
   templateUrl: './turnstile-setup.component.html',
   styleUrls: ['./turnstile-setup.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TurnstileSetupComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { SwiperDirective, SwiperConfigInterface } from 'ngx-swiper-wrapper';
 import { FaqService } from './faq.service';
 import { FAQ, FAQMain } from './faq.model';
@@ -8,6 +8,7 @@ import { FAQ, FAQMain } from './faq.model';
   templateUrl: './faq.component.html',
   styleUrls: ['./faq.component.scss'],
   providers: [FaqService],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class FaqComponent {

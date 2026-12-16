@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CompanyService } from 'app/shared/services/Company.services';
@@ -7,6 +7,7 @@ import { CompanyService } from 'app/shared/services/Company.services';
   selector: 'app-assign-me',
   templateUrl: './assign-me.component.html',
   styleUrls: ['./assign-me.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AssignMeComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 import { NgSelectModule, NgOption } from '@ng-select/ng-select';
@@ -8,6 +8,7 @@ import { NgSelectModule, NgOption } from '@ng-select/ng-select';
   templateUrl: './select.component.html',
   styleUrls: ['./select.component.scss', '../../../../assets/sass/libs/select.scss'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SelectComponent implements OnInit {

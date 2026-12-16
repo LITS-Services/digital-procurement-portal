@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 
 @Component({
@@ -6,6 +6,7 @@ import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms
   templateUrl: './account-settings.component.html',
   styleUrls: ['./account-settings.component.scss', '../../../../assets/sass/libs/select.scss'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AccountSettingsComponent implements OnInit {

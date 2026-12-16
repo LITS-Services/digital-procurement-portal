@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ColumnMode, DatatableComponent, SelectionType } from '@swimlane/ngx-datatable';
 import { FORM_IDS } from 'app/shared/permissions/form-ids';
@@ -14,6 +14,7 @@ import Swal from 'sweetalert2';
   selector: 'app-inventory-transfer-list',
   templateUrl: './inventory-transfer-list.component.html',
   styleUrls: ['./inventory-transfer-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class InventoryTransferListComponent implements OnInit {
