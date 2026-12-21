@@ -941,9 +941,9 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
       return;
     }
 
-    if (newItem.amount === null || newItem.amount === '' || Number.isNaN(amount) || amount <= 0) {
+    if (newItem.amount === null || newItem.amount === '' || Number.isNaN(amount) || amount < 0) {
       this.itemForm.get('amount')?.markAsTouched();
-      this.toastr.warning('Please enter Budget Amount greater than 0 before adding item.');
+      this.toastr.warning('Please enter a Budget Amount of 0 or more.');
       return;
     }
 
