@@ -170,11 +170,11 @@
               <label class="btn-label">Update</label>
             </button>
 
-            <button ngbTooltip="Request Purchase Order"
+            <button ngbTooltip="{{ poAction }} Purchase Order"
               *ngIf="isStatusCompleted && (rfqTabs === 'details' || rfqTabs === 'items') && isSubmitter"
-              class="btn btn-sm cstm-ui-table-btn" (click)="requestPO()">
+              class="btn btn-sm cstm-ui-table-btn" (click)="submitPO()">
               <img src="assets/img/svg-icons/create-icon.svg" class="btn-action-icon" alt="" />
-              <label class="btn-label">Request PO</label>
+              <label class="btn-label">{{ poAction }} PO</label>
             </button>
 
             <ng-container *ngIf="viewMode && !isSubmitter && (rfqTabs === 'details' || rfqTabs === 'items')">

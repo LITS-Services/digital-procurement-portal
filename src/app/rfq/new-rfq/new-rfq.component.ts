@@ -1,3 +1,4 @@
+import { DataSourceService } from 'app/shared/services/data-source.service';
 import { ChangeDetectorRef, Component, HostListener, Input, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -125,6 +126,7 @@ export class NewRfqComponent implements OnInit {
     private lookupService: LookupService,
     public cdr: ChangeDetectorRef,
     private purchaseRequestService: PurchaseRequestService,
+    private dataSourceService: DataSourceService,
     private purchaseOrderService: PurchaseOrderService,
     private spinner: NgxSpinnerService
   ) {}
@@ -579,26 +581,34 @@ export class NewRfqComponent implements OnInit {
     });
   }
 
-  requestPO(row: any) {
+  get poAction(): string {
+    return this.dataSourceService.allowsCreate('purchase-order') ? 'Create' : 'Request';
+  }
+
+  submitPO(): void {
+    const action = this.poAction;
+    const createDirectly = action === 'Create';
     Swal.fire({
-      title: 'Request Purchase Order?',
-      text: 'This will request for PO automatically for all items based on vendor assignment.',
+      title: `${action} Purchase Order?`,
+      text: `This will ${action.toLowerCase()} purchase orders for all items based on vendor assignment.`,
       icon: 'question',
       showCancelButton: true,
-      confirmButtonText: 'Yes, Request PO',
+      confirmButtonText: `Yes, ${action} PO`,
       cancelButtonText: 'Cancel',
     }).then((result) => {
       if (result.isConfirmed) {
         this.loading = true;
         this.spinner.show();
-        this.purchaseOrderService.createPurchaseOrderFromRFQ(this.currentQuotationId).subscribe({
+        this.purchaseOrderService.createPurchaseOrderFromRFQ(this.currentQuotationId, createDirectly).subscribe({
           next: (res: any) => {
             this.loading = false;
             this.spinner.hide();
             this.router.navigate(['/rfq']);
           },
           error: () => {
-            this.toastr.error('Something went wrong while creating PO.');
+            this.loading = false;
+            this.spinner.hide();
+            this.toastr.error(`Unable to ${action.toLowerCase()} the purchase order.`);
           },
         });
       }

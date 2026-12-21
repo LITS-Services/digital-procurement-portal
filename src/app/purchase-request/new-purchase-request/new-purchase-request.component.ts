@@ -1,3 +1,4 @@
+import { DataSourceService } from 'app/shared/services/data-source.service';
 import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, HostListener, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { AbstractControl, FormGroup, FormBuilder, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -95,11 +96,7 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
 
   isSelectingFinalVendor: boolean = false;
   exceptionPolicyData: any = null;
-  // finalVendors: any[] = [];
-
-  // ---------------
   finalVendors: VendorAndCompanyForFinalSelectionVM[] = [];
-  filteredCompanies: any = null;
 
   vendorList: any[] = [];
   vendorCompanyList: any[] = [];
@@ -142,6 +139,7 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
     public cdr: ChangeDetectorRef,
     private spinner: NgxSpinnerService,
     private companyService: CompanyService,
+    private dataSourceService: DataSourceService,
     private purchaseOrderService: PurchaseOrderService,
     private renderer: Renderer2
 
@@ -872,9 +870,12 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
     });
   }
 
-  getVendorNameById(id: string): string {
-    const found = this.finalVendors.find(v => v.vendorId === id);
-    return found ? found.vendorName : '';
+  findFinalVendor(vendorId: string | null): VendorAndCompanyForFinalSelectionVM | undefined {
+    return this.finalVendors.find(v => this.compareIds(v.vendorId, vendorId));
+  }
+
+  finalVendorLabel(vendor?: VendorAndCompanyForFinalSelectionVM): string {
+    return vendor ? `${vendor.vendorName} - (${vendor.companyName})` : '';
   }
 
   toDateInputValue(date: any): string {
@@ -908,6 +909,15 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
     }
 
     const newItem = this.itemForm.getRawValue();
+    if (this.isSelectingFinalVendor) {
+      const vendor = this.findFinalVendor(newItem.vendorUserId);
+      if (!vendor?.vendorId || !vendor.companyId) {
+        this.toastr.warning('Please select a final vendor.');
+        return;
+      }
+      newItem.vendorUserId = vendor.vendorId;
+      newItem.vendorCompanyId = vendor.companyId;
+    }
     const itemId = Number(newItem.itemId);
     const categoryId = newItem.categoryId ? Number(newItem.categoryId) : null;
     const orderQuantity = Number(newItem.orderQuantity);
@@ -1005,35 +1015,6 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
     this.syncFinalVendorControlState();
   }
 
-  // Edit a row
-  // editRow(row: any, rowIndex: number) {
-  //   this.editingRowIndex = rowIndex;
-  //   this.itemForm.patchValue({
-  //     id: row.id,
-  //     itemType: row.itemType,
-  //     itemId: row.itemId,
-  //     unitOfMeasurementId: row.unitOfMeasurementId,
-  //     amount: row.amount,
-  //     unitCost: row.unitCost,
-  //     orderQuantity: row.orderQuantity,
-  //     reqByDate: this.toDateInputValue(row.reqByDate),
-  //     itemDescription: row.itemDescription,
-  //     vendorUserId: row.vendorUserId,
-  //     // vendorCompanyId: row.vendorCompanyId,
-  //     accountId: row.accountId,
-  //     remarks: row.remarks,
-  //     attachments: row.attachments
-  //   });
-
-  //   this.onVendorChange(row.vendorUserId);
-
-  //   Promise.resolve().then(() => {
-  //     this.itemForm.patchValue({ vendorCompanyId: row.vendorCompanyId }, { emitEvent: false });
-  //   });
-
-  //   // this.editingRowIndex = rowIndex;
-  // }
-
   editRow(row: any, rowIndex: number) {
     // mark which row is being edited
     this.editingRowIndex = rowIndex;
@@ -1064,19 +1045,6 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
     if (rowCatId) {
       this.onCategoryChange(rowCatId);
     }
-
-    // if vendor changes, refresh vendor company list
-    if (row.vendorUserId) {
-      this.onVendorChange(row.vendorUserId);
-    }
-
-    // ensure vendor company dropdown syncs after async data
-    Promise.resolve().then(() => {
-      this.itemForm.patchValue(
-        { vendorCompanyId: row.vendorCompanyId || null },
-        { emitEvent: false }
-      );
-    });
   }
 
   deleteRow(rowIndex: number): void {
@@ -1660,18 +1628,9 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
   loadVendorsFinalSelection() {
     this.purchaseRequestService.getVendorsAndCompanyForFinalSelection(this.procurementUserId)
       .subscribe(res => {
-        this.finalVendors = res.value ?? res.data ?? res;
+        const vendors: VendorAndCompanyForFinalSelectionVM[] = res.value ?? res.data ?? res;
+        this.finalVendors = vendors.filter(v => v.vendorId && v.companyId);
       });
-  }
-
-  onVendorChange(vendorId: string) {
-    const vendor = this.finalVendors.find(v => v.vendorId === vendorId);
-    this.filteredCompanies = vendor;
-    // Only clear when ADDING (not editing)
-    if (this.editingRowIndex === null) {
-      this.itemForm.patchValue({ vendorCompanyId: null }, { emitEvent: false });
-    }
-    // this.itemForm.patchValue({ vendorCompanyId: null });
   }
 
   clearItemForm(): void {
@@ -1704,7 +1663,6 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
       this.itemList = [...this.allEntityItems];
     }
 
-    this.filteredCompanies = [];
     this.syncFinalVendorControlState();
 
     this.itemForm.markAsPristine();
@@ -1846,8 +1804,6 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
         amount: budgetAmount,
         reqByDate: parsedDate,
         itemDescription: item['Item Description'] || '',
-        // vendorUserId: this.getVendorIdByName(item['Final Vendor']) || null,
-        // vendorCompanyId: this.getVendorCompanyIdByName(item['Vendor Company']) || null,
         vendorUserId: null,
         vendorCompanyId: null,
         accountId: this.getAccountIdByName(item['Account']) || 1,
@@ -1888,20 +1844,6 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
     return uom ? uom.id : null;
   }
 
-  getVendorIdByName(name: string): number | null {
-    const vendor = this.finalVendors.find(
-      (x) => x.vendorName?.trim().toLowerCase() === name?.trim().toLowerCase()
-    );
-    return vendor ? Number(vendor.vendorId) : null;
-  }
-
-  getVendorCompanyIdByName(name: string): number | null {
-    const company = this.filteredCompanies.find(
-      (x) => x.companyName?.trim().toLowerCase() === name?.trim().toLowerCase()
-    );
-    return company ? company.companyId : null;
-  }
-
   getAccountIdByName(name: string): number | null {
     const account = this.accountList.find(
       (x) => x.description?.trim().toLowerCase() === name?.trim().toLowerCase()
@@ -1917,14 +1859,20 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
     return new Date(date_info.getFullYear(), date_info.getMonth(), date_info.getDate());
   }
 
-  requestPO(row: any) {
+  get poAction(): string {
+    return this.dataSourceService.allowsCreate('purchase-order') ? 'Create' : 'Request';
+  }
+
+  submitPO(): void {
+    const action = this.poAction;
+    const createDirectly = action === 'Create';
     if (!this.newPurchaseItemData || this.newPurchaseItemData.length === 0) {
-      this.toastr.info('No items available for requesting Purchase Order.');
+      this.toastr.info('No items available for a purchase order.');
       return;
     }
 
     const hasMissingVendor = this.newPurchaseItemData.some(item =>
-      !item.vendorUserId
+      !item.vendorUserId || !item.vendorCompanyId
     );
 
     if (hasMissingVendor) {
@@ -1933,11 +1881,11 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
     }
 
     Swal.fire({
-      title: 'Request Purchase Order?',
-      text: 'This will send a request for PO for all items based on vendor assignment.',
+      title: `${action} Purchase Order?`,
+      text: `This will ${action.toLowerCase()} purchase orders for all items based on vendor assignment.`,
       icon: 'question',
       showCancelButton: true,
-      confirmButtonText: 'Yes, Request PO',
+      confirmButtonText: `Yes, ${action} PO`,
       cancelButtonText: 'Cancel',
     }).then((result) => {
       if (result.isConfirmed) {
@@ -1947,14 +1895,14 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
           vendorCompanyId: item.vendorCompanyId
         }));
         this.spinner.show();
-        this.purchaseOrderService.createPurchaseOrderFromPR(this.currentRequestId, vendorUpdates)
+        this.purchaseOrderService.createPurchaseOrderFromPR(this.currentRequestId, vendorUpdates, createDirectly)
           .pipe(finalize(() => this.spinner.hide()))
           .subscribe({
             next: () => {
               this.router.navigate(['/purchase-request']);
             },
             error: () => {
-              this.toastr.error('Something went wrong while requesting PO.');
+              this.toastr.error(`Unable to ${action.toLowerCase()} the purchase order.`);
             }
           });
       }

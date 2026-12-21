@@ -59,9 +59,9 @@
               </button>
 
               <button *ngIf="isSelectingFinalVendor" class="btn btn-sm cstm-ui-table-btn"
-                (click)="requestPO(selectedRow)">
+                (click)="submitPO()">
                 <img src="assets/img/svg-icons/create-icon.svg" class="btn-action-icon" alt="" />
-                <label class="btn-label">Request PO</label>
+                <label class="btn-label">{{ poAction }} PO</label>
               </button>
             </ng-container>
 
@@ -520,36 +520,14 @@
                         </div>
 
                         <div class="form-grid w-100 px-1">
-                          <div *ngIf="isSelectingFinalVendor" class="form-grid__item">
+                          <div *ngIf="isSelectingFinalVendor" class="form-grid__item form-grid__item--full col-12 col-sm-6 px-0">
                             <div class="form-group mb-2">
-                              <label>Final Vendor</label>
-                              <select class="form-control custom-input" formControlName="vendorUserId"
-                                [disabled]="editingRowIndex === null"
-                                (change)="onVendorChange($event.target.value)">
-                                <option [ngValue]="null" disabled>Select Final Vendor</option>
-                                <option *ngFor="let v of finalVendors" [value]="v.vendorId">{{ v.vendorName }}</option>
-                              </select>
-                            </div>
-                          </div>
-
-                          <!-- <div *ngIf="isSelectingFinalVendor" class="form-grid__item">
-                            <div class="form-group mb-2">
-                              <label>Vendor Company</label>
-                              <select class="form-control custom-input" formControlName="vendorCompanyId" [compareWith]="compareIds">
-                                <option [ngValue]="null" disabled>Select Company</option>
-                                <option *ngFor="let c of filteredCompanies" [ngValue]="c.companyId">{{ c.companyName }}</option>
-                              </select>
-                            </div>
-                          </div> -->
-                          <div *ngIf="isSelectingFinalVendor" class="form-grid__item">
-                            <div class="form-group mb-2">
-                              <label>Sourcing Company</label>
-                              <select class="form-control custom-input" formControlName="vendorCompanyId"
-                                [disabled]="editingRowIndex === null"
+                              <label for="finalVendor">Final Vendor</label>
+                              <select id="finalVendor" class="form-control custom-input" formControlName="vendorUserId"
                                 [compareWith]="compareIds">
-                                <option [ngValue]="null" disabled>Select Company</option>
-                                <option *ngIf="filteredCompanies" [ngValue]="filteredCompanies.companyId">
-                                  {{ filteredCompanies.companyName }}
+                                <option [ngValue]="null" disabled>Select Final Vendor</option>
+                                <option *ngFor="let v of finalVendors" [ngValue]="v.vendorId">
+                                  {{ finalVendorLabel(v) }}
                                 </option>
                               </select>
                             </div>
@@ -653,20 +631,23 @@
                 <ngx-datatable-column name="State" [minWidth]="150" [flexGrow]="1.3">
                   <ng-template let-row="row" ngx-datatable-cell-template>
                     <div class="badge badge-pill"
-                      [ngClass]="{
-                        'bg-light-secondary': !row.isPoRequested && !row.isRfqCreated && !row.isInventoryTransfer,
-                        'bg-light-success': row.isPoRequested,
-                        'bg-light-info': row.isRfqCreated,
-                        'bg-light-warning': row.isInventoryTransfer
-                      }">
-                      {{ row.isPoRequested ? 'PO Requested' : (row.isRfqCreated ? 'RFQ Generated' : (row.isInventoryTransfer ? 'Inv. Transfer Created' : 'Pending')) }}
+                      [ngClass]="row.isPoCreated ? 'bg-light-success'
+                        : row.isPoRequested ? 'bg-light-primary'
+                        : row.isRfqCreated ? 'bg-light-info'
+                        : row.isInventoryTransfer ? 'bg-light-warning'
+                        : 'bg-light-secondary'">
+                      {{ row.isPoCreated ? 'PO Created'
+                        : row.isPoRequested ? 'PO Requested'
+                        : row.isRfqCreated ? 'RFQ Generated'
+                        : row.isInventoryTransfer ? 'Inv. Transfer Created'
+                        : 'Pending' }}
                     </div>
                   </ng-template>
                 </ngx-datatable-column>
 
                 <ngx-datatable-column *ngIf="isSelectingFinalVendor" name="Final Vendor" [minWidth]="150" [flexGrow]="1.5">
                   <ng-template let-row="row" ngx-datatable-cell-template>
-                    {{ getVendorNameById(row.vendorUserId) }}
+                    {{ finalVendorLabel(findFinalVendor(row.vendorUserId)) }}
                   </ng-template>
                 </ngx-datatable-column>
 
