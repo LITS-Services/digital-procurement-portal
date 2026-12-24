@@ -4,10 +4,14 @@
 </div>
 
 <div class="modal-body">
-  <textarea [(ngModel)]="remarks" class="form-control" placeholder="Enter remarks..."></textarea>
+  <label for="rfq-remarks" class="form-label">
+    Remarks<span *ngIf="remarksRequired" class="text-danger" aria-hidden="true">*</span>
+  </label>
+  <textarea id="rfq-remarks" [(ngModel)]="remarks" [required]="remarksRequired"
+    class="form-control" placeholder="Enter remarks..."></textarea>
 </div>
 
 <div class="modal-footer">
   <button class="btn btn-secondary" (click)="cancel()">Cancel</button>
-  <button class="btn btn-primary" (click)="saveRemarks()">{{ action }}</button>
+  <button class="btn btn-primary" [disabled]="missingRemarks" (click)="saveRemarks()">{{ action }}</button>
 </div>

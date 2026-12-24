@@ -17,8 +17,17 @@ export class RfqRemarksComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  get remarksRequired(): boolean {
+    return this.action === 'Reject' || this.action === 'SendBack';
+  }
+
+  get missingRemarks(): boolean {
+    return this.remarksRequired && !this.remarks.trim();
+  }
+
   saveRemarks() {
-    // send data back to parent
+    if (this.missingRemarks) return;
+
     this.activeModal.close({
       action: this.action,
       remarks: this.remarks
