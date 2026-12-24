@@ -62,14 +62,6 @@
         </ng-template>
       </ngx-datatable-column>
 
-      <!-- Budget Amount -->
-      <ngx-datatable-column name="Budget Amount" prop="amount" [sortable]="false">
-        <ng-template let-row="row" ngx-datatable-cell-template>
-          <b *ngIf="row.itemName === 'Total'">{{ row.amount | number:'1.2-2' }}</b>
-          <span *ngIf="row.itemName !== 'Total'">{{ row.amount }}</span>
-        </ng-template>
-      </ngx-datatable-column>
-
       <!-- Quote Amount -->
       <ngx-datatable-column name="Quote Amount" [sortable]="false">
         <ng-template let-row="row" ngx-datatable-cell-template>
@@ -96,11 +88,6 @@
               <option [ngValue]="null" disabled>Select Company</option>
               <option *ngFor="let v of vendorData" [ngValue]="v">{{ v.companyName }}</option>
             </select>
-          </ng-container>
-
-          <ng-container *ngIf="row.itemName === 'Total'">
-            <span>Difference: </span>
-            <b *ngIf="row.itemName === 'Total'">{{ row.difference | number:'1.2-2' }}</b>
           </ng-container>
 
         </ng-template>
