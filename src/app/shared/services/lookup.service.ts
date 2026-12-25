@@ -13,8 +13,9 @@ export class LookupService {
     return this.http.get<any[]>(`${this.baseUrl}/dropdowns?name=item`);
   }
 
-  getItemsByEntity(entityGuid: string, categoryId?: number | string | null) {
+  getItemsByEntity(entityGuid: string, categoryId?: number | string | null, includeUnitPrices = false) {
     const params: any = { name: 'Item', id: entityGuid };
+    if (includeUnitPrices) params.includeUnitPrices = true;
     if (categoryId !== null && categoryId !== undefined && categoryId !== '') {
       params.categoryId = String(categoryId);
       params.parentId = String(categoryId);

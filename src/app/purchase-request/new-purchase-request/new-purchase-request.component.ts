@@ -83,6 +83,7 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
   itemForm: FormGroup;
 
   editingRowIndex: number | null = null; // Track row being edited
+  editingUnitPrice: number | null = null;
 
   public chkBoxSelected = [];
   loading = false;
@@ -213,6 +214,9 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
     this.itemForm.get('itemId')?.valueChanges
       .pipe(distinctUntilChanged(), takeUntil(this.destroy$))
       .subscribe(itemId => this.onItemSelected(itemId));
+    this.itemForm.get('orderQuantity')?.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(quantity => this.recalculateBudget(quantity));
     this.route.queryParamMap.subscribe(params => {
       const id = params.get('id');
       const mode = params.get('mode');
@@ -503,11 +507,15 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
 
   private fetchEntityLookups(entityGuid: string, categoryId?: any): void {
     const activeCatId = categoryId !== undefined ? categoryId : this.itemForm?.get('categoryId')?.value;
-    this.lookupService.getItemsByEntity(entityGuid, activeCatId).subscribe({
+    const includePrices = !this.viewMode && !this.isSelectingFinalVendor && !activeCatId;
+    this.lookupService.getItemsByEntity(entityGuid, activeCatId, includePrices).subscribe({
       next: (res) => {
         const items = res ?? [];
         if (!activeCatId) {
           this.allEntityItems = items;
+          if (this.editingRowIndex !== null && this.editingUnitPrice == null) {
+            this.loadEditingPrice(this.itemForm.get('itemId')?.value);
+          }
         }
         this.itemList = items;
         this.cdr.markForCheck();
@@ -1015,11 +1023,35 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
     this.syncFinalVendorControlState();
   }
 
+  private loadEditingPrice(itemId: number, unitPrice?: number | null): void {
+    // Newly added rows have no saved PR details yet. Match by catalog ID, never by name.
+    const price = unitPrice ?? this.allEntityItems.find(item => Number(item.id) === Number(itemId))?.unitPrice;
+    this.editingUnitPrice = price == null ? null : Number(price);
+    const amount = this.itemForm.get('amount');
+    const quantity = this.itemForm.get('orderQuantity');
+    // A late catalog response must not overwrite a budget typed after opening the row.
+    if (amount?.pristine && (Number(amount.value) === 0 || quantity?.dirty)) {
+      this.recalculateBudget(quantity?.value);
+    }
+  }
+
+  private recalculateBudget(quantity: number | null): void {
+    const price = this.editingUnitPrice;
+    if (this.editingRowIndex === null || this.viewMode || this.isSelectingFinalVendor ||
+        price == null || !Number.isFinite(price) || price <= 0 || quantity == null || quantity <= 0) return;
+
+    const decimals = Math.max(2, String(price).split('.')[1]?.length ?? 0);
+    const budget = Number((quantity * price).toFixed(decimals));
+    this.itemForm.get('amount')?.setValue(budget, { emitEvent: false });
+  }
+
   editRow(row: any, rowIndex: number) {
     // mark which row is being edited
     this.editingRowIndex = rowIndex;
 
     const rowCatId = row.categoryId ? Number(row.categoryId) : null;
+    // Loading the saved quantity is not a quantity edit.
+    this.itemForm.get('orderQuantity')?.reset(Number(row.orderQuantity) || 0, { emitEvent: false });
 
     // patch form values from the selected row
     this.itemForm.patchValue({
@@ -1028,9 +1060,8 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
       categoryId: rowCatId,
       itemId: Number(row.itemId) || null,
       unitOfMeasurementId: Number(row.unitOfMeasurementId) || null,
-      orderQuantity: Number(row.orderQuantity) || 0,
       unitCost: Number(row.unitCost) || 0,
-      amount: Number(row.amount) || 0,
+      amount: Number(row.amount ?? 0),
       reqByDate: row.reqByDate ? this.toDateInputValue(row.reqByDate) : this.toDateInputValue(new Date()),
       itemDescription: row.itemDescription || '',
       vendorUserId: row.vendorUserId || null,
@@ -1039,6 +1070,8 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
       remarks: row.remarks || '',
       attachments: row.attachments || []
     });
+    this.itemForm.get('amount')?.markAsPristine();
+    this.loadEditingPrice(row.itemId, row.unitPrice);
     this.selectedUomLabel = this.resolveUomSymbol(row) || '';
     this.syncFinalVendorControlState();
 
@@ -1172,6 +1205,7 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
             itemId: item.itemId,
             itemDescription: item.itemDescription,
             amount: item.amount,
+            unitPrice: item.unitPrice,
             unitCost: item.unitCost,
             unitOfMeasurementId: item.unitOfMeasurementId,
             unitOfMeasurementSymbol: this.resolveUomSymbol(item),

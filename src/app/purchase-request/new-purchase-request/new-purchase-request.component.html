@@ -476,21 +476,15 @@
                             </div>
                           </div>
 
-                          <!-- Unit Cost hidden: budget is entered manually; unitCost stays 0 in TS for API payloads.
-                          <div class="form-grid__item">
-                            <div class="form-group mb-2">
-                              <label>Unit Cost</label>
-                              <input type="number" class="form-control custom-input" formControlName="unitCost"
-                                placeholder="Enter Unit Cost" />
-                            </div>
-                          </div>
-                          -->
-
                           <div class="form-grid__item">
                             <div class="form-group mb-2">
                               <label>Budget Amount <span class="text-danger">*</span></label>
                               <input type="number" class="form-control custom-input" formControlName="amount"
                                 placeholder="Enter Budget Amount" />
+                              <small class="text-muted" *ngIf="editingRowIndex !== null && !isSelectingFinalVendor">
+                                {{ editingUnitPrice > 0 ? 'Unit price ' + (editingUnitPrice | number:'1.2-6')
+                                  : 'No positive unit price. Enter the budget manually.' }}
+                              </small>
                             </div>
                           </div>
 
