@@ -53,7 +53,7 @@
             <!-- Update / Create PO -->
             <ng-container *ngIf="!viewMode">
               <button *ngIf="!isNewForm && !isSelectingFinalVendor" class="btn btn-sm cstm-ui-table-btn"
-                [disabled]="newPurchaseRequestForm.invalid || (isStatusCompleted && !isSelectingFinalVendor) || !isSubmitter || isStatusInProgress"
+                [disabled]="newPurchaseRequestForm.invalid || !isSubmitter || isStatusInProgress"
                 (click)="submitForm()">
                 <img src="assets/img/svg-icons/update-icon.svg" class="btn-action-icon" alt="" /><label class="btn-label">Update</label>
               </button>

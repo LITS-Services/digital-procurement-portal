@@ -1133,13 +1133,7 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
             status: requestData.requestStatus
           });
 
-          if (requestData.requestStatus === 'Completed') {
-            this.isStatusCompleted = true;
-            this.cdr.detectChanges();
-          } else {
-            this.isStatusCompleted = false;
-            this.cdr.detectChanges();
-          }
+          this.isStatusCompleted = requestData.requestStatus.trim().toLowerCase() === 'completed';
 
           if (requestData.requestStatus === 'Rejected') {
             this.isStatusRejected = true;
@@ -1426,6 +1420,7 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
       }))
       : [];
 
+    const status = this.currentRequestId && this.isStatusCompleted ? 'Completed' : 'New';
     const payload = {
       id: this.currentRequestId || null,
       requisitionNo: f.requisitionNo,
@@ -1433,8 +1428,8 @@ export class NewPurchaseRequestComponent implements OnInit, OnDestroy {
       deliveryLocation: f.deliveryLocation,
       receiverName: f.receiverName,
       receiverContact: this.normalizePhoneToString(f.receiverContact),
-      status: 'New',
-      requestStatus: 'New',
+      status,
+      requestStatus: status,
       department: f.department,
       designation: f.designation,
       businessUnit: f.businessUnit,
